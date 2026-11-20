@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE
+.idea/
+
+# Erzeugte Daten (werden von den Skripten automatisch angelegt)
+cache/
+models/
+
+# Datensatz (727 MB, oeffentlich verfuegbar)
+SisFall_dataset/
+
+# Firmware: Build-Ausgaben und PC-Testprogramm
+firmware/build_out/
+firmware/host_test/host_test
+
+# Zugangsdaten
+.env
+*.env
+*.pem
+*.key
+secrets*
+.claude/settings.local.json
