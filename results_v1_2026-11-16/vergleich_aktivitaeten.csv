@@ -1,0 +1,35 @@
+activity,Beschreibung,SW_acc,SW_acc_gyro,RF_acc,RF_acc_gyro,HYB_acc,HYB_acc_gyro
+D01,Langsam gehen,0.000,0.000,0.000,0.000,0.000,0.000
+D02,Schnell gehen,0.000,0.000,0.000,0.000,0.000,0.000
+D03,Langsam joggen,0.632,0.316,0.000,0.000,0.000,0.000
+D04,Schnell joggen,1.000,0.750,0.083,0.028,0.083,0.028
+D05,"Treppe auf/ab, langsam",0.026,0.021,0.000,0.000,0.000,0.000
+D06,"Treppe auf/ab, schnell",0.983,0.763,0.034,0.068,0.034,0.068
+D07,"Langsam auf halbhohen Stuhl setzen, aufstehen",0.000,0.000,0.000,0.000,0.000,0.000
+D08,"Schnell auf halbhohen Stuhl setzen, aufstehen",0.047,0.058,0.005,0.000,0.000,0.000
+D09,"Langsam auf niedrigen Stuhl setzen, aufstehen",0.000,0.000,0.000,0.000,0.000,0.000
+D10,"Schnell auf niedrigen Stuhl setzen, aufstehen",0.032,0.005,0.000,0.005,0.000,0.005
+D11,"Sitzen, Aufstehversuch, in Stuhl zurückfallen",0.242,0.200,0.042,0.042,0.042,0.042
+D12,"Sitzen, langsam hinlegen, wieder aufsetzen",0.000,0.000,0.000,0.000,0.000,0.000
+D13,"Sitzen, schnell hinlegen, wieder aufsetzen",0.000,0.000,0.042,0.000,0.000,0.000
+D14,"Rückenlage in Seitenlage drehen, zurück",0.000,0.005,0.047,0.047,0.047,0.042
+D15,"Stehen, in die Knie gehen, aufstehen",0.000,0.000,0.000,0.000,0.000,0.000
+D16,"Stehen, bücken ohne Knie, aufrichten",0.000,0.000,0.000,0.000,0.000,0.000
+D17,Ins Auto ein- und aussteigen,0.000,0.000,0.000,0.005,0.000,0.000
+D18,Stolpern beim Gehen (ohne Sturz),0.758,0.158,0.092,0.100,0.092,0.100
+D19,Leicht springen (etwas Hohes greifen),1.000,0.142,0.017,0.000,0.017,0.000
+F01,Sturz vorwärts beim Gehen (Ausrutschen),0.034,0.025,0.000,0.000,0.000,0.000
+F02,Sturz rückwärts beim Gehen (Ausrutschen),0.000,0.017,0.000,0.008,0.000,0.008
+F03,Sturz seitlich beim Gehen (Ausrutschen),0.025,0.017,0.000,0.000,0.008,0.008
+F04,Sturz vorwärts beim Gehen (Stolpern),0.000,0.033,0.000,0.000,0.000,0.000
+F05,Sturz vorwärts beim Joggen (Stolpern),0.000,0.008,0.000,0.000,0.000,0.000
+F06,Vertikaler Sturz beim Gehen (Ohnmacht),0.033,0.008,0.000,0.000,0.000,0.000
+F07,"Sturz beim Gehen, Abfangen an Tisch (Ohnmacht)",0.092,0.050,0.000,0.000,0.025,0.025
+F08,Sturz vorwärts beim Aufstehen,0.092,0.100,0.000,0.000,0.025,0.025
+F09,Sturz seitlich beim Aufstehen,0.058,0.017,0.000,0.008,0.008,0.008
+F10,Sturz vorwärts beim Hinsetzen,0.109,0.202,0.025,0.025,0.034,0.034
+F11,Sturz rückwärts beim Hinsetzen,0.100,0.033,0.000,0.000,0.008,0.008
+F12,Sturz seitlich beim Hinsetzen,0.033,0.000,0.000,0.000,0.000,0.000
+F13,Sturz vorwärts aus dem Sitzen (Ohnmacht/Einschlafen),0.267,0.208,0.025,0.033,0.067,0.075
+F14,Sturz rückwärts aus dem Sitzen (Ohnmacht/Einschlafen),0.050,0.600,0.000,0.017,0.000,0.017
+F15,Sturz seitlich aus dem Sitzen (Ohnmacht/Einschlafen),0.083,0.117,0.000,0.008,0.017,0.025

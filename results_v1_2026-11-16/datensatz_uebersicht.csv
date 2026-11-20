@@ -1,0 +1,35 @@
+activity,Beschreibung,jung,aelter,gesamt
+D01,Langsam gehen,23,15,38
+D02,Schnell gehen,23,15,38
+D03,Langsam joggen,23,15,38
+D04,Schnell joggen,23,13,36
+D05,"Treppe auf/ab, langsam",115,75,190
+D06,"Treppe auf/ab, schnell",113,5,118
+D07,"Langsam auf halbhohen Stuhl setzen, aufstehen",115,75,190
+D08,"Schnell auf halbhohen Stuhl setzen, aufstehen",115,75,190
+D09,"Langsam auf niedrigen Stuhl setzen, aufstehen",115,70,185
+D10,"Schnell auf niedrigen Stuhl setzen, aufstehen",115,70,185
+D11,"Sitzen, Aufstehversuch, in Stuhl zurückfallen",115,75,190
+D12,"Sitzen, langsam hinlegen, wieder aufsetzen",115,75,190
+D13,"Sitzen, schnell hinlegen, wieder aufsetzen",115,5,120
+D14,"Rückenlage in Seitenlage drehen, zurück",115,75,190
+D15,"Stehen, in die Knie gehen, aufstehen",115,75,190
+D16,"Stehen, bücken ohne Knie, aufrichten",115,75,190
+D17,Ins Auto ein- und aussteigen,109,80,189
+D18,Stolpern beim Gehen (ohne Sturz),115,5,120
+D19,Leicht springen (etwas Hohes greifen),115,5,120
+F01,Sturz vorwärts beim Gehen (Ausrutschen),114,5,119
+F02,Sturz rückwärts beim Gehen (Ausrutschen),115,5,120
+F03,Sturz seitlich beim Gehen (Ausrutschen),115,5,120
+F04,Sturz vorwärts beim Gehen (Stolpern),115,5,120
+F05,Sturz vorwärts beim Joggen (Stolpern),115,5,120
+F06,Vertikaler Sturz beim Gehen (Ohnmacht),115,5,120
+F07,"Sturz beim Gehen, Abfangen an Tisch (Ohnmacht)",115,5,120
+F08,Sturz vorwärts beim Aufstehen,115,5,120
+F09,Sturz seitlich beim Aufstehen,115,5,120
+F10,Sturz vorwärts beim Hinsetzen,114,5,119
+F11,Sturz rückwärts beim Hinsetzen,115,5,120
+F12,Sturz seitlich beim Hinsetzen,115,5,120
+F13,Sturz vorwärts aus dem Sitzen (Ohnmacht/Einschlafen),115,5,120
+F14,Sturz rückwärts aus dem Sitzen (Ohnmacht/Einschlafen),115,5,120
+F15,Sturz seitlich aus dem Sitzen (Ohnmacht/Einschlafen),115,5,120

@@ -1,0 +1,6 @@
+Fehler (FP+FN): {'SW_acc': 570, 'SW_acc_gyro': 392, 'RF_acc': 49, 'RF_acc_gyro': 52}
+Gesamtreduktion SW_acc -> RF_acc_gyro: 518
+Modelleffekt (Schwellenwert -> RF):    430.5
+Sensoreffekt (Acc -> Acc+Gyro):        87.5
+Interaktion:                            181.0
+Anteil Modell ca. 83 %, Anteil Sensor ca. 17 % (Modell + Sensor = Gesamt)

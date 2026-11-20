@@ -1,0 +1,69 @@
+Methode,Aktivitaet,Beschreibung,Typ,Fehlerart,n,Fehler,Fehlerrate,n_jung,Fehlerrate_jung,n_aelter,Fehlerrate_aelter
+SW_acc,D01,Langsam gehen,ADL,FP (Fehlalarm),38,0,0.000,23,0.000,15,0.000
+SW_acc,D02,Schnell gehen,ADL,FP (Fehlalarm),38,0,0.000,23,0.000,15,0.000
+SW_acc,D03,Langsam joggen,ADL,FP (Fehlalarm),38,24,0.632,23,0.609,15,0.667
+SW_acc,D04,Schnell joggen,ADL,FP (Fehlalarm),36,36,1.000,23,1.000,13,1.000
+SW_acc,D05,"Treppe auf/ab, langsam",ADL,FP (Fehlalarm),190,5,0.026,115,0.035,75,0.013
+SW_acc,D06,"Treppe auf/ab, schnell",ADL,FP (Fehlalarm),118,116,0.983,113,0.982,5,1.000
+SW_acc,D07,"Langsam auf halbhohen Stuhl setzen, aufstehen",ADL,FP (Fehlalarm),190,0,0.000,115,0.000,75,0.000
+SW_acc,D08,"Schnell auf halbhohen Stuhl setzen, aufstehen",ADL,FP (Fehlalarm),190,9,0.047,115,0.078,75,0.000
+SW_acc,D09,"Langsam auf niedrigen Stuhl setzen, aufstehen",ADL,FP (Fehlalarm),185,0,0.000,115,0.000,70,0.000
+SW_acc,D10,"Schnell auf niedrigen Stuhl setzen, aufstehen",ADL,FP (Fehlalarm),185,6,0.032,115,0.052,70,0.000
+SW_acc,D11,"Sitzen, Aufstehversuch, in Stuhl zurückfallen",ADL,FP (Fehlalarm),190,46,0.242,115,0.348,75,0.080
+SW_acc,D12,"Sitzen, langsam hinlegen, wieder aufsetzen",ADL,FP (Fehlalarm),190,0,0.000,115,0.000,75,0.000
+SW_acc,D13,"Sitzen, schnell hinlegen, wieder aufsetzen",ADL,FP (Fehlalarm),120,0,0.000,115,0.000,5,0.000
+SW_acc,D14,"Rückenlage in Seitenlage drehen, zurück",ADL,FP (Fehlalarm),190,0,0.000,115,0.000,75,0.000
+SW_acc,D15,"Stehen, in die Knie gehen, aufstehen",ADL,FP (Fehlalarm),190,0,0.000,115,0.000,75,0.000
+SW_acc,D16,"Stehen, bücken ohne Knie, aufrichten",ADL,FP (Fehlalarm),190,0,0.000,115,0.000,75,0.000
+SW_acc,D17,Ins Auto ein- und aussteigen,ADL,FP (Fehlalarm),189,0,0.000,109,0.000,80,0.000
+SW_acc,D18,Stolpern beim Gehen (ohne Sturz),ADL,FP (Fehlalarm),120,91,0.758,115,0.774,5,0.400
+SW_acc,D19,Leicht springen (etwas Hohes greifen),ADL,FP (Fehlalarm),120,120,1.000,115,1.000,5,1.000
+SW_acc,F01,Sturz vorwärts beim Gehen (Ausrutschen),Sturz,FN (verpasster Sturz),119,4,0.034,114,0.035,5,0.000
+SW_acc,F02,Sturz rückwärts beim Gehen (Ausrutschen),Sturz,FN (verpasster Sturz),120,0,0.000,115,0.000,5,0.000
+SW_acc,F03,Sturz seitlich beim Gehen (Ausrutschen),Sturz,FN (verpasster Sturz),120,3,0.025,115,0.026,5,0.000
+SW_acc,F04,Sturz vorwärts beim Gehen (Stolpern),Sturz,FN (verpasster Sturz),120,0,0.000,115,0.000,5,0.000
+SW_acc,F05,Sturz vorwärts beim Joggen (Stolpern),Sturz,FN (verpasster Sturz),120,0,0.000,115,0.000,5,0.000
+SW_acc,F06,Vertikaler Sturz beim Gehen (Ohnmacht),Sturz,FN (verpasster Sturz),120,4,0.033,115,0.026,5,0.200
+SW_acc,F07,"Sturz beim Gehen, Abfangen an Tisch (Ohnmacht)",Sturz,FN (verpasster Sturz),120,11,0.092,115,0.061,5,0.800
+SW_acc,F08,Sturz vorwärts beim Aufstehen,Sturz,FN (verpasster Sturz),120,11,0.092,115,0.070,5,0.600
+SW_acc,F09,Sturz seitlich beim Aufstehen,Sturz,FN (verpasster Sturz),120,7,0.058,115,0.043,5,0.400
+SW_acc,F10,Sturz vorwärts beim Hinsetzen,Sturz,FN (verpasster Sturz),119,13,0.109,114,0.070,5,1.000
+SW_acc,F11,Sturz rückwärts beim Hinsetzen,Sturz,FN (verpasster Sturz),120,12,0.100,115,0.104,5,0.000
+SW_acc,F12,Sturz seitlich beim Hinsetzen,Sturz,FN (verpasster Sturz),120,4,0.033,115,0.035,5,0.000
+SW_acc,F13,Sturz vorwärts aus dem Sitzen (Ohnmacht/Einschlafen),Sturz,FN (verpasster Sturz),120,32,0.267,115,0.243,5,0.800
+SW_acc,F14,Sturz rückwärts aus dem Sitzen (Ohnmacht/Einschlafen),Sturz,FN (verpasster Sturz),120,6,0.050,115,0.052,5,0.000
+SW_acc,F15,Sturz seitlich aus dem Sitzen (Ohnmacht/Einschlafen),Sturz,FN (verpasster Sturz),120,10,0.083,115,0.087,5,0.000
+SW_acc_gyro,D01,Langsam gehen,ADL,FP (Fehlalarm),38,0,0.000,23,0.000,15,0.000
+SW_acc_gyro,D02,Schnell gehen,ADL,FP (Fehlalarm),38,0,0.000,23,0.000,15,0.000
+SW_acc_gyro,D03,Langsam joggen,ADL,FP (Fehlalarm),38,12,0.316,23,0.348,15,0.267
+SW_acc_gyro,D04,Schnell joggen,ADL,FP (Fehlalarm),36,27,0.750,23,0.870,13,0.538
+SW_acc_gyro,D05,"Treppe auf/ab, langsam",ADL,FP (Fehlalarm),190,4,0.021,115,0.017,75,0.027
+SW_acc_gyro,D06,"Treppe auf/ab, schnell",ADL,FP (Fehlalarm),118,90,0.763,113,0.752,5,1.000
+SW_acc_gyro,D07,"Langsam auf halbhohen Stuhl setzen, aufstehen",ADL,FP (Fehlalarm),190,0,0.000,115,0.000,75,0.000
+SW_acc_gyro,D08,"Schnell auf halbhohen Stuhl setzen, aufstehen",ADL,FP (Fehlalarm),190,11,0.058,115,0.096,75,0.000
+SW_acc_gyro,D09,"Langsam auf niedrigen Stuhl setzen, aufstehen",ADL,FP (Fehlalarm),185,0,0.000,115,0.000,70,0.000
+SW_acc_gyro,D10,"Schnell auf niedrigen Stuhl setzen, aufstehen",ADL,FP (Fehlalarm),185,1,0.005,115,0.009,70,0.000
+SW_acc_gyro,D11,"Sitzen, Aufstehversuch, in Stuhl zurückfallen",ADL,FP (Fehlalarm),190,38,0.200,115,0.270,75,0.093
+SW_acc_gyro,D12,"Sitzen, langsam hinlegen, wieder aufsetzen",ADL,FP (Fehlalarm),190,0,0.000,115,0.000,75,0.000
+SW_acc_gyro,D13,"Sitzen, schnell hinlegen, wieder aufsetzen",ADL,FP (Fehlalarm),120,0,0.000,115,0.000,5,0.000
+SW_acc_gyro,D14,"Rückenlage in Seitenlage drehen, zurück",ADL,FP (Fehlalarm),190,1,0.005,115,0.000,75,0.013
+SW_acc_gyro,D15,"Stehen, in die Knie gehen, aufstehen",ADL,FP (Fehlalarm),190,0,0.000,115,0.000,75,0.000
+SW_acc_gyro,D16,"Stehen, bücken ohne Knie, aufrichten",ADL,FP (Fehlalarm),190,0,0.000,115,0.000,75,0.000
+SW_acc_gyro,D17,Ins Auto ein- und aussteigen,ADL,FP (Fehlalarm),189,0,0.000,109,0.000,80,0.000
+SW_acc_gyro,D18,Stolpern beim Gehen (ohne Sturz),ADL,FP (Fehlalarm),120,19,0.158,115,0.165,5,0.000
+SW_acc_gyro,D19,Leicht springen (etwas Hohes greifen),ADL,FP (Fehlalarm),120,17,0.142,115,0.148,5,0.000
+SW_acc_gyro,F01,Sturz vorwärts beim Gehen (Ausrutschen),Sturz,FN (verpasster Sturz),119,3,0.025,114,0.018,5,0.200
+SW_acc_gyro,F02,Sturz rückwärts beim Gehen (Ausrutschen),Sturz,FN (verpasster Sturz),120,2,0.017,115,0.017,5,0.000
+SW_acc_gyro,F03,Sturz seitlich beim Gehen (Ausrutschen),Sturz,FN (verpasster Sturz),120,2,0.017,115,0.017,5,0.000
+SW_acc_gyro,F04,Sturz vorwärts beim Gehen (Stolpern),Sturz,FN (verpasster Sturz),120,4,0.033,115,0.035,5,0.000
+SW_acc_gyro,F05,Sturz vorwärts beim Joggen (Stolpern),Sturz,FN (verpasster Sturz),120,1,0.008,115,0.009,5,0.000
+SW_acc_gyro,F06,Vertikaler Sturz beim Gehen (Ohnmacht),Sturz,FN (verpasster Sturz),120,1,0.008,115,0.009,5,0.000
+SW_acc_gyro,F07,"Sturz beim Gehen, Abfangen an Tisch (Ohnmacht)",Sturz,FN (verpasster Sturz),120,6,0.050,115,0.026,5,0.600
+SW_acc_gyro,F08,Sturz vorwärts beim Aufstehen,Sturz,FN (verpasster Sturz),120,12,0.100,115,0.087,5,0.400
+SW_acc_gyro,F09,Sturz seitlich beim Aufstehen,Sturz,FN (verpasster Sturz),120,2,0.017,115,0.009,5,0.200
+SW_acc_gyro,F10,Sturz vorwärts beim Hinsetzen,Sturz,FN (verpasster Sturz),119,24,0.202,114,0.167,5,1.000
+SW_acc_gyro,F11,Sturz rückwärts beim Hinsetzen,Sturz,FN (verpasster Sturz),120,4,0.033,115,0.035,5,0.000
+SW_acc_gyro,F12,Sturz seitlich beim Hinsetzen,Sturz,FN (verpasster Sturz),120,0,0.000,115,0.000,5,0.000
+SW_acc_gyro,F13,Sturz vorwärts aus dem Sitzen (Ohnmacht/Einschlafen),Sturz,FN (verpasster Sturz),120,25,0.208,115,0.174,5,1.000
+SW_acc_gyro,F14,Sturz rückwärts aus dem Sitzen (Ohnmacht/Einschlafen),Sturz,FN (verpasster Sturz),120,72,0.600,115,0.626,5,0.000
+SW_acc_gyro,F15,Sturz seitlich aus dem Sitzen (Ohnmacht/Einschlafen),Sturz,FN (verpasster Sturz),120,14,0.117,115,0.122,5,0.000
