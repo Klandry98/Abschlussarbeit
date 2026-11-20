@@ -1,0 +1,16 @@
+Kennzahl,Effekt,Reduktion
+Fehler,Modell bei Acc (SW_acc - RF_acc),521
+Fehler,Modell bei Acc+Gyro (SW_acc_gyro - RF_acc_gyro),340
+Fehler,Sensor beim Schwellenwert (SW_acc - SW_acc_gyro),178
+Fehler,Sensor beim RF (RF_acc - RF_acc_gyro),-3
+Fehler,Interaktion (Sensor beim SW - Sensor beim RF),181
+FP,Modell bei Acc (SW_acc - RF_acc),410
+FP,Modell bei Acc+Gyro (SW_acc_gyro - RF_acc_gyro),180
+FP,Sensor beim Schwellenwert (SW_acc - SW_acc_gyro),233
+FP,Sensor beim RF (RF_acc - RF_acc_gyro),3
+FP,Interaktion (Sensor beim SW - Sensor beim RF),230
+FN,Modell bei Acc (SW_acc - RF_acc),111
+FN,Modell bei Acc+Gyro (SW_acc_gyro - RF_acc_gyro),160
+FN,Sensor beim Schwellenwert (SW_acc - SW_acc_gyro),-55
+FN,Sensor beim RF (RF_acc - RF_acc_gyro),-6
+FN,Interaktion (Sensor beim SW - Sensor beim RF),-49

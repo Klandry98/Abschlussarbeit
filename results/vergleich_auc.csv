@@ -1,0 +1,7 @@
+Methode,ROC_AUC,PR_AUC
+RF_acc,0.9997,0.9996
+RF_acc_gyro,0.9993,0.9990
+CNN_acc,0.9984,0.9973
+CNN_acc_gyro,0.9977,0.9959
+CNN_acc_int8,0.9984,0.9975
+CNN_acc_gyro_int8,0.9963,0.9944

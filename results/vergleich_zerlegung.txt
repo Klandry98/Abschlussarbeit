@@ -1,0 +1,31 @@
+Zerlegung Modell gegen Sensor (2x2-Design, LOSO, Einheit = Aufnahme)
+Positive Werte = weniger Fehler.
+
+2x2-Tabelle (Fehler / FP / FN):
+                                     nur Acc              Acc+Gyro
+Schwellenwert              570 /  453 /  117     392 /  220 /  172
+Random Forest               49 /   43 /    6      52 /   40 /   12
+
+Effekte auf Fehler:
+  Modell bei Acc (SW_acc - RF_acc)                        521
+  Modell bei Acc+Gyro (SW_acc_gyro - RF_acc_gyro)         340
+  Sensor beim Schwellenwert (SW_acc - SW_acc_gyro)        178
+  Sensor beim RF (RF_acc - RF_acc_gyro)                    -3
+  Interaktion (Sensor beim SW - Sensor beim RF)           181
+
+Effekte auf FP:
+  Modell bei Acc (SW_acc - RF_acc)                        410
+  Modell bei Acc+Gyro (SW_acc_gyro - RF_acc_gyro)         180
+  Sensor beim Schwellenwert (SW_acc - SW_acc_gyro)        233
+  Sensor beim RF (RF_acc - RF_acc_gyro)                     3
+  Interaktion (Sensor beim SW - Sensor beim RF)           230
+
+Effekte auf FN:
+  Modell bei Acc (SW_acc - RF_acc)                        111
+  Modell bei Acc+Gyro (SW_acc_gyro - RF_acc_gyro)         160
+  Sensor beim Schwellenwert (SW_acc - SW_acc_gyro)        -55
+  Sensor beim RF (RF_acc - RF_acc_gyro)                    -6
+  Interaktion (Sensor beim SW - Sensor beim RF)           -49
+
+Hinweis: Ist die Interaktion groß, hängt der Nutzen des Gyroskops vom Verfahren ab.
+Deshalb werden die Einzeleffekte berichtet und kein gemittelter Anteil.

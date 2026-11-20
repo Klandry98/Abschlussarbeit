@@ -1,0 +1,9 @@
+Methode,Sensoren,Flash_Byte,RAM_Byte,Latenz_Merkmale_us,Latenz_Modell_us,Latenz_gesamt_us,Uebereinstimmung_Python
+SW_acc,Acc,,,,,,
+SW_acc_gyro,Acc+Gyro,,,,,,
+SWD_acc,Acc,,,,,,
+SWD_acc_gyro,Acc+Gyro,,,,,,
+RF_acc,Acc,,,,,,
+RF_acc_gyro,Acc+Gyro,,,,,,
+HYB_acc,Acc,,,,,,
+HYB_acc_gyro,Acc+Gyro,,,,,,

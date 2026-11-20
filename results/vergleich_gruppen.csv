@@ -1,0 +1,25 @@
+Methode,Gruppe,n_Probanden,n_Sturz,n_ADL,TP,FN,TN,FP,Sensitivitaet,Sensitivitaet_KI_unten,Sensitivitaet_KI_oben,Spezifitaet,Spezifitaet_KI_unten,Spezifitaet_KI_oben,Hinweis
+SW_acc,jung,23,1723,1814,1625,98,1403,411,0.9431,0.9312,0.9531,0.7734,0.7536,0.7921,
+SW_acc,aelter,15,75,893,56,19,851,42,0.7467,0.6379,0.8314,0.9530,0.9370,0.9650,"Stürze bei Älteren nur von SE06 (75 Aufnahmen). ADL bei Älteren nur von einem Probanden: D06 (SE06), D13 (SE06), D18 (SE06), D19 (SE06)"
+SW_acc_gyro,jung,23,1723,1814,1568,155,1620,194,0.9100,0.8956,0.9227,0.8931,0.8780,0.9065,
+SW_acc_gyro,aelter,15,75,893,58,17,867,26,0.7733,0.6666,0.8534,0.9709,0.9577,0.9801,"Stürze bei Älteren nur von SE06 (75 Aufnahmen). ADL bei Älteren nur von einem Probanden: D06 (SE06), D13 (SE06), D18 (SE06), D19 (SE06)"
+SWD_acc,jung,23,1723,1814,1709,14,1789,25,0.9919,0.9864,0.9952,0.9862,0.9797,0.9906,
+SWD_acc,aelter,15,75,893,66,9,874,19,0.8800,0.7874,0.9356,0.9787,0.9670,0.9863,"Stürze bei Älteren nur von SE06 (75 Aufnahmen). ADL bei Älteren nur von einem Probanden: D06 (SE06), D13 (SE06), D18 (SE06), D19 (SE06)"
+SWD_acc_gyro,jung,23,1723,1814,1708,15,1789,25,0.9913,0.9857,0.9947,0.9862,0.9797,0.9906,
+SWD_acc_gyro,aelter,15,75,893,66,9,874,19,0.8800,0.7874,0.9356,0.9787,0.9670,0.9863,"Stürze bei Älteren nur von SE06 (75 Aufnahmen). ADL bei Älteren nur von einem Probanden: D06 (SE06), D13 (SE06), D18 (SE06), D19 (SE06)"
+RF_acc,jung,23,1723,1814,1722,1,1781,33,0.9994,0.9967,0.9999,0.9818,0.9746,0.9870,
+RF_acc,aelter,15,75,893,70,5,883,10,0.9333,0.8532,0.9712,0.9888,0.9795,0.9939,"Stürze bei Älteren nur von SE06 (75 Aufnahmen). ADL bei Älteren nur von einem Probanden: D06 (SE06), D13 (SE06), D18 (SE06), D19 (SE06)"
+RF_acc_gyro,jung,23,1723,1814,1718,5,1787,27,0.9971,0.9932,0.9988,0.9851,0.9784,0.9898,
+RF_acc_gyro,aelter,15,75,893,68,7,880,13,0.9067,0.8197,0.9541,0.9854,0.9753,0.9915,"Stürze bei Älteren nur von SE06 (75 Aufnahmen). ADL bei Älteren nur von einem Probanden: D06 (SE06), D13 (SE06), D18 (SE06), D19 (SE06)"
+HYB_acc,jung,23,1723,1814,1711,12,1786,28,0.9930,0.9879,0.9960,0.9846,0.9778,0.9893,
+HYB_acc,aelter,15,75,893,64,11,884,9,0.8533,0.7562,0.9161,0.9899,0.9810,0.9947,"Stürze bei Älteren nur von SE06 (75 Aufnahmen). ADL bei Älteren nur von einem Probanden: D06 (SE06), D13 (SE06), D18 (SE06), D19 (SE06)"
+HYB_acc_gyro,jung,23,1723,1814,1707,16,1788,26,0.9907,0.9850,0.9943,0.9857,0.9791,0.9902,
+HYB_acc_gyro,aelter,15,75,893,63,12,881,12,0.8400,0.7408,0.9060,0.9866,0.9767,0.9923,"Stürze bei Älteren nur von SE06 (75 Aufnahmen). ADL bei Älteren nur von einem Probanden: D06 (SE06), D13 (SE06), D18 (SE06), D19 (SE06)"
+CNN_acc,jung,23,1723,1814,1718,5,1764,50,0.9971,0.9932,0.9988,0.9724,0.9638,0.9790,
+CNN_acc,aelter,15,75,893,75,0,873,20,1.0000,0.9513,1.0000,0.9776,0.9657,0.9855,"Stürze bei Älteren nur von SE06 (75 Aufnahmen). ADL bei Älteren nur von einem Probanden: D06 (SE06), D13 (SE06), D18 (SE06), D19 (SE06)"
+CNN_acc_gyro,jung,23,1723,1814,1722,1,1793,21,0.9994,0.9967,0.9999,0.9884,0.9824,0.9924,
+CNN_acc_gyro,aelter,15,75,893,75,0,850,43,1.0000,0.9513,1.0000,0.9518,0.9358,0.9641,"Stürze bei Älteren nur von SE06 (75 Aufnahmen). ADL bei Älteren nur von einem Probanden: D06 (SE06), D13 (SE06), D18 (SE06), D19 (SE06)"
+CNN_acc_int8,jung,23,1723,1814,1717,6,1760,54,0.9965,0.9924,0.9984,0.9702,0.9614,0.9771,
+CNN_acc_int8,aelter,15,75,893,75,0,874,19,1.0000,0.9513,1.0000,0.9787,0.9670,0.9863,"Stürze bei Älteren nur von SE06 (75 Aufnahmen). ADL bei Älteren nur von einem Probanden: D06 (SE06), D13 (SE06), D18 (SE06), D19 (SE06)"
+CNN_acc_gyro_int8,jung,23,1723,1814,1722,1,1790,24,0.9994,0.9967,0.9999,0.9868,0.9804,0.9911,
+CNN_acc_gyro_int8,aelter,15,75,893,75,0,851,42,1.0000,0.9513,1.0000,0.9530,0.9370,0.9650,"Stürze bei Älteren nur von SE06 (75 Aufnahmen). ADL bei Älteren nur von einem Probanden: D06 (SE06), D13 (SE06), D18 (SE06), D19 (SE06)"

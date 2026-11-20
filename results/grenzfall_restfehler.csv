@@ -1,0 +1,57 @@
+Art,recording_id,Aktivitaet,Beschreibung,Proband,is_fall,SW_acc,SW_acc_gyro,SWD_acc,SWD_acc_gyro,RF_acc,RF_acc_gyro,HYB_acc,HYB_acc_gyro,CNN_acc,CNN_acc_gyro,CNN_acc_int8,CNN_acc_gyro_int8
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SA03/D11_SA03_R03.txt,D11,"Sitzen, Aufstehversuch, in Stuhl zurückfallen",SA03,0,1,1,0,0,1,1,1,1,0,0,0,0
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SA05/F13_SA05_R04.txt,F13,Sturz vorwärts aus dem Sitzen (Ohnmacht/Einschlafen),SA05,1,0,0,0,0,0,0,0,0,1,1,1,1
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SA07/D18_SA07_R03.txt,D18,Stolpern beim Gehen (ohne Sturz),SA07,0,1,1,0,0,1,1,1,1,1,0,1,0
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SA07/D18_SA07_R04.txt,D18,Stolpern beim Gehen (ohne Sturz),SA07,0,1,1,0,0,1,1,1,1,1,0,1,0
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SA07/D18_SA07_R05.txt,D18,Stolpern beim Gehen (ohne Sturz),SA07,0,1,1,0,0,1,1,1,1,1,0,1,0
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SA11/D06_SA11_R01.txt,D06,"Treppe auf/ab, schnell",SA11,0,1,1,0,0,1,1,1,1,0,0,0,0
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SA11/D06_SA11_R05.txt,D06,"Treppe auf/ab, schnell",SA11,0,1,1,0,0,1,1,1,1,1,0,1,0
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SA13/D18_SA13_R01.txt,D18,Stolpern beim Gehen (ohne Sturz),SA13,0,1,1,0,0,1,1,1,1,0,0,0,0
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SA13/D18_SA13_R04.txt,D18,Stolpern beim Gehen (ohne Sturz),SA13,0,1,1,0,0,1,1,1,1,0,0,0,0
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SA13/D18_SA13_R05.txt,D18,Stolpern beim Gehen (ohne Sturz),SA13,0,1,1,0,0,1,1,1,1,0,0,0,0
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SA22/D11_SA22_R01.txt,D11,"Sitzen, Aufstehversuch, in Stuhl zurückfallen",SA22,0,1,1,0,0,1,1,1,1,0,0,0,0
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SA22/D11_SA22_R05.txt,D11,"Sitzen, Aufstehversuch, in Stuhl zurückfallen",SA22,0,1,1,0,0,1,1,1,1,0,0,0,0
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SE06/F10_SE06_R01.txt,F10,Sturz vorwärts beim Hinsetzen,SE06,1,0,0,0,0,0,0,0,0,1,1,1,1
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SE06/F10_SE06_R03.txt,F10,Sturz vorwärts beim Hinsetzen,SE06,1,0,0,0,0,0,0,0,0,1,1,1,1
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SE06/F10_SE06_R04.txt,F10,Sturz vorwärts beim Hinsetzen,SE06,1,0,0,0,0,0,0,0,0,1,1,1,1
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SE06/F13_SE06_R01.txt,F13,Sturz vorwärts aus dem Sitzen (Ohnmacht/Einschlafen),SE06,1,0,0,0,0,0,0,0,0,1,1,1,1
+"falsch in allen Kernmethoden (SW_acc, SW_acc_gyro, RF_acc, RF_acc_gyro, HYB_acc, HYB_acc_gyro)",SE06/F13_SE06_R04.txt,F13,Sturz vorwärts aus dem Sitzen (Ohnmacht/Einschlafen),SE06,1,0,0,0,0,0,0,0,0,1,1,1,1
+neuer Fehler RF_acc (SW_acc richtig),SA03/D11_SA03_R04.txt,D11,"Sitzen, Aufstehversuch, in Stuhl zurückfallen",SA03,0,0,0,0,0,1,0,1,0,0,0,0,0
+neuer Fehler RF_acc (SW_acc richtig),SA03/D13_SA03_R01.txt,D13,"Sitzen, schnell hinlegen, wieder aufsetzen",SA03,0,0,0,0,0,1,0,0,0,1,1,1,1
+neuer Fehler RF_acc (SW_acc richtig),SA03/D13_SA03_R03.txt,D13,"Sitzen, schnell hinlegen, wieder aufsetzen",SA03,0,0,0,0,0,1,0,0,0,1,1,1,1
+neuer Fehler RF_acc (SW_acc richtig),SA03/D13_SA03_R04.txt,D13,"Sitzen, schnell hinlegen, wieder aufsetzen",SA03,0,0,0,0,0,1,0,0,0,1,1,1,1
+neuer Fehler RF_acc (SW_acc richtig),SA03/D13_SA03_R05.txt,D13,"Sitzen, schnell hinlegen, wieder aufsetzen",SA03,0,0,0,0,0,1,0,0,0,1,1,1,1
+neuer Fehler RF_acc (SW_acc richtig),SA08/D13_SA08_R05.txt,D13,"Sitzen, schnell hinlegen, wieder aufsetzen",SA08,0,0,0,1,1,1,0,0,0,0,0,0,0
+neuer Fehler RF_acc (SW_acc richtig),SA11/D14_SA11_R05.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SA11,0,0,0,1,1,1,1,1,0,0,0,0,0
+neuer Fehler RF_acc (SW_acc richtig),SA11/D18_SA11_R01.txt,D18,Stolpern beim Gehen (ohne Sturz),SA11,0,0,0,0,0,1,1,1,1,1,1,1,1
+neuer Fehler RF_acc (SW_acc richtig),SA11/D18_SA11_R02.txt,D18,Stolpern beim Gehen (ohne Sturz),SA11,0,0,1,0,0,1,1,1,1,1,1,1,1
+neuer Fehler RF_acc (SW_acc richtig),SA11/D18_SA11_R03.txt,D18,Stolpern beim Gehen (ohne Sturz),SA11,0,0,1,0,0,1,1,1,1,1,1,1,1
+neuer Fehler RF_acc (SW_acc richtig),SA11/D18_SA11_R04.txt,D18,Stolpern beim Gehen (ohne Sturz),SA11,0,0,0,0,0,1,1,1,1,1,1,1,1
+neuer Fehler RF_acc (SW_acc richtig),SA11/D18_SA11_R05.txt,D18,Stolpern beim Gehen (ohne Sturz),SA11,0,0,1,0,0,1,1,1,1,1,1,1,1
+neuer Fehler RF_acc (SW_acc richtig),SA22/D11_SA22_R02.txt,D11,"Sitzen, Aufstehversuch, in Stuhl zurückfallen",SA22,0,0,1,0,0,1,1,1,1,0,0,0,0
+neuer Fehler RF_acc (SW_acc richtig),SA22/D11_SA22_R04.txt,D11,"Sitzen, Aufstehversuch, in Stuhl zurückfallen",SA22,0,0,0,0,0,1,1,1,1,0,0,0,0
+neuer Fehler RF_acc (SW_acc richtig),SA23/D11_SA23_R05.txt,D11,"Sitzen, Aufstehversuch, in Stuhl zurückfallen",SA23,0,0,1,0,0,1,1,1,1,0,0,0,0
+neuer Fehler RF_acc (SW_acc richtig),SE07/D14_SE07_R01.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE07,0,0,0,1,1,1,1,1,1,0,0,0,0
+neuer Fehler RF_acc (SW_acc richtig),SE07/D14_SE07_R02.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE07,0,0,0,1,1,1,0,1,0,0,0,0,0
+neuer Fehler RF_acc (SW_acc richtig),SE07/D14_SE07_R03.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE07,0,0,0,1,1,1,1,1,1,0,0,0,0
+neuer Fehler RF_acc (SW_acc richtig),SE07/D14_SE07_R04.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE07,0,0,0,1,1,1,1,1,1,0,0,0,0
+neuer Fehler RF_acc (SW_acc richtig),SE08/D08_SE08_R02.txt,D08,"Schnell auf halbhohen Stuhl setzen, aufstehen",SE08,0,0,0,0,0,1,0,0,0,0,1,0,1
+neuer Fehler RF_acc (SW_acc richtig),SE08/D14_SE08_R02.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE08,0,0,0,1,1,1,1,1,1,1,1,1,1
+neuer Fehler RF_acc (SW_acc richtig),SE08/D14_SE08_R03.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE08,0,0,1,1,1,1,1,1,1,1,1,1,1
+neuer Fehler RF_acc (SW_acc richtig),SE08/D14_SE08_R04.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE08,0,0,0,1,1,1,1,1,1,0,1,0,1
+neuer Fehler RF_acc (SW_acc richtig),SE08/D14_SE08_R05.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE08,0,0,0,1,1,1,1,1,1,1,1,1,1
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SA03/D11_SA03_R05.txt,D11,"Sitzen, Aufstehversuch, in Stuhl zurückfallen",SA03,0,0,0,0,0,0,1,0,1,0,0,0,0
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SA11/D14_SA11_R05.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SA11,0,0,0,1,1,1,1,1,0,0,0,0,0
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SA11/D18_SA11_R01.txt,D18,Stolpern beim Gehen (ohne Sturz),SA11,0,0,0,0,0,1,1,1,1,1,1,1,1
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SA11/D18_SA11_R04.txt,D18,Stolpern beim Gehen (ohne Sturz),SA11,0,0,0,0,0,1,1,1,1,1,1,1,1
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SA22/D11_SA22_R04.txt,D11,"Sitzen, Aufstehversuch, in Stuhl zurückfallen",SA22,0,0,0,0,0,1,1,1,1,0,0,0,0
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SE01/D04_SE01_R01.txt,D04,Schnell joggen,SE01,0,1,0,0,0,0,1,0,1,0,1,0,1
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SE07/D14_SE07_R01.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE07,0,0,0,1,1,1,1,1,1,0,0,0,0
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SE07/D14_SE07_R03.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE07,0,0,0,1,1,1,1,1,1,0,0,0,0
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SE07/D14_SE07_R04.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE07,0,0,0,1,1,1,1,1,1,0,0,0,0
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SE07/D17_SE07_R03.txt,D17,Ins Auto ein- und aussteigen,SE07,0,0,0,0,0,0,1,0,0,1,1,1,1
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SE08/D14_SE08_R01.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE08,0,0,0,1,1,0,1,0,1,1,1,1,1
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SE08/D14_SE08_R02.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE08,0,0,0,1,1,1,1,1,1,1,1,1,1
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SE08/D14_SE08_R04.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE08,0,0,0,1,1,1,1,1,1,0,1,0,1
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SE08/D14_SE08_R05.txt,D14,"Rückenlage in Seitenlage drehen, zurück",SE08,0,0,0,1,1,1,1,1,1,1,1,1,1
+neuer Fehler RF_acc_gyro (SW_acc_gyro richtig),SE09/D10_SE09_R05.txt,D10,"Schnell auf niedrigen Stuhl setzen, aufstehen",SE09,0,0,0,0,0,0,1,0,1,0,0,0,0

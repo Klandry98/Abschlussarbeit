@@ -1,0 +1,5 @@
+Methode,Anzahl_Seeds,Fehler_Mittelwert,Fehler_Std,FP_Mittelwert,FP_Std,FN_Mittelwert,FN_Std,Sensitivitaet_Mittelwert,Sensitivitaet_Std,Spezifitaet_Mittelwert,Spezifitaet_Std,F1_Mittelwert,F1_Std,Balanced_Accuracy_Mittelwert,Balanced_Accuracy_Std
+RF_acc,5,47.4000,3.2863,41.8000,3.2711,5.6000,0.5477,0.9969,0.0003,0.9846,0.0012,0.9870,0.0009,0.9907,0.0006
+RF_acc_gyro,5,49.4000,2.0736,37.4000,1.6733,12.0000,0.7071,0.9933,0.0004,0.9862,0.0006,0.9864,0.0006,0.9898,0.0004
+HYB_acc,5,60.0000,1.8708,36.6000,1.6733,23.4000,0.5477,0.9870,0.0003,0.9865,0.0006,0.9834,0.0005,0.9867,0.0004
+HYB_acc_gyro,5,63.4000,2.0736,35.6000,1.8166,27.8000,0.4472,0.9845,0.0002,0.9868,0.0007,0.9824,0.0006,0.9857,0.0004
