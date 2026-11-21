@@ -947,8 +947,8 @@
     }
   },
   "04_vergleich.py": {
-    "datum": "2026-11-18T15:24:15",
-    "git_commit": "695cca842d990b1c9bd204efa53870713cdfec83",
+    "datum": "2026-11-21T14:37:38",
+    "git_commit": "6f860fa50562b592e4ce01b1ba76d8e3241c339b",
     "git_ungespeicherte_aenderungen": true,
     "pakete": {
       "numpy": "2.5.4",

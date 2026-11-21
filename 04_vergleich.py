@@ -33,6 +33,7 @@ Erzeugt in results/ (Grafiken jeweils als .pdf und .png):
     grenzfall_auswertung.csv       Fehler auf den Grenzfällen aus config.py
     grenzfall_mcnemar.csv          McNemar mit Holm, nur auf den Grenzfällen
     grenzfall_restfehler.csv       hartnäckige Fehler und neue Fehler des RF
+    vergleich_fehlalarme_pro_stunde.csv  ADL-Aufnahmen mit Fehlalarm je Stunde ADL-Aufzeichnung
 
 Die Zerlegung nutzt das 2x2-Design  {Schwellenwert, RF} x {nur Acc, Acc+Gyro}.
 Es werden alle vier Einzeleffekte gezeigt (positiv = weniger Fehler):
@@ -85,7 +86,8 @@ def load_predictions():
         raise SystemExit("Keine predictions_*.csv gefunden. Zuerst 02 und 03 ausführen.")
 
     meta, _ = load_dataset()
-    reference = meta[["recording_id", "file", "subject", "group", "activity", "is_fall"]]
+    # duration_s (Dauer je Aufnahme in s) wird für die Fehlalarme pro Stunde gebraucht.
+    reference = meta[["recording_id", "file", "subject", "group", "activity", "is_fall", "duration_s"]]
     reference_ids = reference.recording_id.to_numpy()
 
     # Dict-Comprehension: Methodenname (Dateiname ohne "predictions_") -> Tabelle.
@@ -197,6 +199,60 @@ def plot_heatmap(activity_errors, methods, vmax, name, title):
     fig.colorbar(image, ax=ax, label="Fehlerrate (ADL: FP, Sturz: FN)")
     ax.set_title(title)
     save_figure(fig, name)
+
+
+def false_alarms_per_hour(reference, predictions, methods):
+    """
+    Fehlalarme pro Stunde ADL-Aufzeichnung (Ergänzung zur Spezifität).
+
+    Warum: Die Spezifität zählt Aufnahmen. Die ADL-Aufnahmen sind aber unterschiedlich
+    lang (D01 bis D04 je 100 s, D05, D06, D17 je 25 s, die übrigen 12 s). Eine Kennzahl
+    je Zeit ist für den Alltag anschaulicher: Wie oft gibt das Gerät pro Stunde
+    grundlos Alarm?
+
+    Rechnung je Methode:
+        Fehlalarm-Aufnahmen = Anzahl ADL-Aufnahmen mit pred = 1 (= FP)
+        ADL-Stunden         = Summe von duration_s über alle ADL-Aufnahmen / 3600
+        Fehlalarme_pro_h    = Fehlalarm-Aufnahmen / ADL-Stunden
+
+    Wichtig für die Deutung: Die Vorhersagen liegen nur je Aufnahme vor (Alarm ja/nein).
+    Löst eine Aufnahme in mehreren Fenstern Alarm aus, zählt sie trotzdem nur einmal.
+    Der Wert ist deshalb eine UNTERGRENZE für die Zahl der Alarmereignisse. Getrennte
+    Alarme innerhalb einer Aufnahme ließen sich nur mit den Fensterentscheidungen zählen,
+    die 02, 03 und 05 nicht speichern.
+
+    Ausgewertet für alle ADL sowie getrennt nach jung/älter und nach Aufnahmelänge
+    (lang = mindestens 60 s, also D01 bis D04; kurz = alle übrigen ADL).
+
+    Schreibt vergleich_fehlalarme_pro_stunde.csv und gibt die Tabelle zurück.
+    """
+    is_adl = (reference.is_fall == 0).to_numpy()
+    duration_s = reference.duration_s.to_numpy(dtype=float)
+    subsets = {
+        "alle ADL": is_adl,
+        "ADL jung": is_adl & (reference.group == "jung").to_numpy(),
+        "ADL aelter": is_adl & (reference.group == "aelter").to_numpy(),
+        "ADL lang (>= 60 s)": is_adl & (duration_s >= 60),
+        "ADL kurz (< 60 s)": is_adl & (duration_s < 60),
+    }
+    rows = []
+    for method in methods:
+        alarm = predictions[method].pred.to_numpy() == 1
+        for subset_name, in_subset in subsets.items():
+            hours = duration_s[in_subset].sum() / 3600
+            n_false_alarms = int((alarm & in_subset).sum())
+            rows.append(dict(Methode=method, Anzeigename=display_name(method), Teilmenge=subset_name,
+                             ADL_Aufnahmen=int(in_subset.sum()), ADL_Stunden=hours,
+                             Fehlalarm_Aufnahmen=n_false_alarms,
+                             Fehlalarme_pro_Stunde=n_false_alarms / hours if hours > 0 else np.nan))
+    table = pd.DataFrame(rows)
+    table.to_csv(config.RESULTS_DIR / "vergleich_fehlalarme_pro_stunde.csv", index=False,
+                 float_format="%.4f")
+    overview = table[table.Teilmenge == "alle ADL"].set_index("Methode")
+    print(f"\n=== Fehlalarme pro Stunde ADL ({overview.ADL_Stunden.iloc[0]:.2f} h ADL, "
+          f"Untergrenze: höchstens 1 Alarm je Aufnahme) ===")
+    print(overview[["Fehlalarm_Aufnahmen", "Fehlalarme_pro_Stunde"]].to_string(float_format="%.2f"))
+    return table
 
 
 # ---------------------------------------------------------------------------
@@ -568,6 +624,7 @@ def main():
 
     overall_tables(y, predictions, methods)
     activity_tables(reference, is_correct, methods)
+    false_alarms_per_hour(reference, predictions, methods)
 
     mcnemar = mcnemar_table(is_correct, test_methods)
     mcnemar.to_csv(config.RESULTS_DIR / "vergleich_mcnemar.csv", index=False)

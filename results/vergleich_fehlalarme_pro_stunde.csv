@@ -1,0 +1,61 @@
+Methode,Anzeigename,Teilmenge,ADL_Aufnahmen,ADL_Stunden,Fehlalarm_Aufnahmen,Fehlalarme_pro_Stunde
+SW_acc,Schwellenwert (Acc),alle ADL,2707,14.5355,453,31.1650
+SW_acc,Schwellenwert (Acc),ADL jung,1814,9.5305,411,43.1246
+SW_acc,Schwellenwert (Acc),ADL aelter,893,5.0050,42,8.3916
+SW_acc,Schwellenwert (Acc),ADL lang (>= 60 s),150,4.2583,60,14.0901
+SW_acc,Schwellenwert (Acc),ADL kurz (< 60 s),2557,10.2772,393,38.2399
+SW_acc_gyro,Schwellenwert (Acc+Gyro),alle ADL,2707,14.5355,220,15.1353
+SW_acc_gyro,Schwellenwert (Acc+Gyro),ADL jung,1814,9.5305,194,20.3556
+SW_acc_gyro,Schwellenwert (Acc+Gyro),ADL aelter,893,5.0050,26,5.1948
+SW_acc_gyro,Schwellenwert (Acc+Gyro),ADL lang (>= 60 s),150,4.2583,39,9.1585
+SW_acc_gyro,Schwellenwert (Acc+Gyro),ADL kurz (< 60 s),2557,10.2772,181,17.6117
+SWD_acc,Mehrstufige Schwelle (Acc),alle ADL,2707,14.5355,44,3.0271
+SWD_acc,Mehrstufige Schwelle (Acc),ADL jung,1814,9.5305,25,2.6231
+SWD_acc,Mehrstufige Schwelle (Acc),ADL aelter,893,5.0050,19,3.7962
+SWD_acc,Mehrstufige Schwelle (Acc),ADL lang (>= 60 s),150,4.2583,22,5.1664
+SWD_acc,Mehrstufige Schwelle (Acc),ADL kurz (< 60 s),2557,10.2772,22,2.1407
+SWD_acc_gyro,Mehrstufige Schwelle (Acc+Gyro),alle ADL,2707,14.5355,44,3.0271
+SWD_acc_gyro,Mehrstufige Schwelle (Acc+Gyro),ADL jung,1814,9.5305,25,2.6231
+SWD_acc_gyro,Mehrstufige Schwelle (Acc+Gyro),ADL aelter,893,5.0050,19,3.7962
+SWD_acc_gyro,Mehrstufige Schwelle (Acc+Gyro),ADL lang (>= 60 s),150,4.2583,22,5.1664
+SWD_acc_gyro,Mehrstufige Schwelle (Acc+Gyro),ADL kurz (< 60 s),2557,10.2772,22,2.1407
+RF_acc,Random Forest (Acc),alle ADL,2707,14.5355,43,2.9583
+RF_acc,Random Forest (Acc),ADL jung,1814,9.5305,33,3.4626
+RF_acc,Random Forest (Acc),ADL aelter,893,5.0050,10,1.9980
+RF_acc,Random Forest (Acc),ADL lang (>= 60 s),150,4.2583,3,0.7045
+RF_acc,Random Forest (Acc),ADL kurz (< 60 s),2557,10.2772,40,3.8921
+RF_acc_gyro,Random Forest (Acc+Gyro),alle ADL,2707,14.5355,40,2.7519
+RF_acc_gyro,Random Forest (Acc+Gyro),ADL jung,1814,9.5305,27,2.8330
+RF_acc_gyro,Random Forest (Acc+Gyro),ADL aelter,893,5.0050,13,2.5974
+RF_acc_gyro,Random Forest (Acc+Gyro),ADL lang (>= 60 s),150,4.2583,1,0.2348
+RF_acc_gyro,Random Forest (Acc+Gyro),ADL kurz (< 60 s),2557,10.2772,39,3.7948
+HYB_acc,Hybrid (Acc),alle ADL,2707,14.5355,37,2.5455
+HYB_acc,Hybrid (Acc),ADL jung,1814,9.5305,28,2.9379
+HYB_acc,Hybrid (Acc),ADL aelter,893,5.0050,9,1.7982
+HYB_acc,Hybrid (Acc),ADL lang (>= 60 s),150,4.2583,3,0.7045
+HYB_acc,Hybrid (Acc),ADL kurz (< 60 s),2557,10.2772,34,3.3083
+HYB_acc_gyro,Hybrid (Acc+Gyro),alle ADL,2707,14.5355,38,2.6143
+HYB_acc_gyro,Hybrid (Acc+Gyro),ADL jung,1814,9.5305,26,2.7281
+HYB_acc_gyro,Hybrid (Acc+Gyro),ADL aelter,893,5.0050,12,2.3976
+HYB_acc_gyro,Hybrid (Acc+Gyro),ADL lang (>= 60 s),150,4.2583,1,0.2348
+HYB_acc_gyro,Hybrid (Acc+Gyro),ADL kurz (< 60 s),2557,10.2772,37,3.6002
+CNN_acc,1D-CNN (Acc),alle ADL,2707,14.5355,70,4.8158
+CNN_acc,1D-CNN (Acc),ADL jung,1814,9.5305,50,5.2463
+CNN_acc,1D-CNN (Acc),ADL aelter,893,5.0050,20,3.9960
+CNN_acc,1D-CNN (Acc),ADL lang (>= 60 s),150,4.2583,14,3.2877
+CNN_acc,1D-CNN (Acc),ADL kurz (< 60 s),2557,10.2772,56,5.4489
+CNN_acc_gyro,1D-CNN (Acc+Gyro),alle ADL,2707,14.5355,64,4.4030
+CNN_acc_gyro,1D-CNN (Acc+Gyro),ADL jung,1814,9.5305,21,2.2034
+CNN_acc_gyro,1D-CNN (Acc+Gyro),ADL aelter,893,5.0050,43,8.5914
+CNN_acc_gyro,1D-CNN (Acc+Gyro),ADL lang (>= 60 s),150,4.2583,14,3.2877
+CNN_acc_gyro,1D-CNN (Acc+Gyro),ADL kurz (< 60 s),2557,10.2772,50,4.8651
+CNN_acc_int8,1D-CNN int8 (Acc),alle ADL,2707,14.5355,73,5.0222
+CNN_acc_int8,1D-CNN int8 (Acc),ADL jung,1814,9.5305,54,5.6660
+CNN_acc_int8,1D-CNN int8 (Acc),ADL aelter,893,5.0050,19,3.7962
+CNN_acc_int8,1D-CNN int8 (Acc),ADL lang (>= 60 s),150,4.2583,15,3.5225
+CNN_acc_int8,1D-CNN int8 (Acc),ADL kurz (< 60 s),2557,10.2772,58,5.6435
+CNN_acc_gyro_int8,1D-CNN int8 (Acc+Gyro),alle ADL,2707,14.5355,66,4.5406
+CNN_acc_gyro_int8,1D-CNN int8 (Acc+Gyro),ADL jung,1814,9.5305,24,2.5182
+CNN_acc_gyro_int8,1D-CNN int8 (Acc+Gyro),ADL aelter,893,5.0050,42,8.3916
+CNN_acc_gyro_int8,1D-CNN int8 (Acc+Gyro),ADL lang (>= 60 s),150,4.2583,15,3.5225
+CNN_acc_gyro_int8,1D-CNN int8 (Acc+Gyro),ADL kurz (< 60 s),2557,10.2772,51,4.9624
