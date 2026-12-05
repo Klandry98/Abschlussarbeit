@@ -23,6 +23,8 @@ Erzeugt in results/ (Grafiken jeweils als .pdf und .png):
     vergleich_heatmap_ml           nur RF, Hybrid und CNN (Skala 0 bis 0,15)
     vergleich_mcnemar.csv          exakter McNemar-Test je Methodenpaar, mit Holm-Korrektur
     vergleich_wilcoxon.csv         Wilcoxon-Test über Probanden je Methodenpaar, mit Holm-Korrektur
+    vergleich_bootstrap.csv        95-%-Bootstrap-Intervalle (über Probanden) für die Unterschiede je Paar
+    vergleich_robustheit_alle.csv  RF, Hybrid und CNN über mehrere Seeds (aus 03 und 05 --seeds)
     vergleich_zerlegung.txt/.csv   Modell- und Sensoreffekte (2x2-Design), getrennt nach FP und FN
     vergleich_pro_proband.csv      Fehlerrate, FP und FN je Proband und Methode
     vergleich_pro_proband          Boxplot der Fehlerrate je Proband
@@ -334,6 +336,117 @@ def wilcoxon_table(per_subject, methods):
     return table
 
 
+def bootstrap_differences(reference, predictions, methods):
+    """
+    95-%-Bootstrap-Intervalle für den UNTERSCHIED zwischen zwei Methoden (je Methodenpaar).
+
+    Warum zusätzlich zu McNemar und Wilcoxon: Die Tests sagen nur, OB sich zwei Methoden
+    unterscheiden. Das Intervall sagt, WIE GROSS der Unterschied ist und wie genau er
+    bestimmt ist (z. B. "RF macht 0,4 Prozentpunkte weniger Fehler, 95 % KI 0,1 bis 0,7").
+
+    Vorgehen (Cluster-Bootstrap über Probanden):
+        1. Aus den 38 Probanden 38 MIT Zurücklegen ziehen (manche doppelt, manche fehlen).
+        2. Alle Aufnahmen der gezogenen Probanden bilden eine neue Stichprobe; beide
+           Methoden werden auf GENAU DIESER Stichprobe bewertet (gepaart).
+        3. Unterschied A - B berechnen. Das config.BOOTSTRAP_N-mal wiederholen.
+        4. Das 2,5-%- und das 97,5-%-Quantil der Unterschiede sind das Intervall (Perzentil-Methode).
+    Gezogen werden Probanden und nicht einzelne Aufnahmen, weil Aufnahmen derselben
+    Person sich ähneln (wie beim Wilcoxon-Test).
+
+    Kennzahlen (A - B; negativ bei Fehlerrate und Fehlalarmen = A besser):
+        Fehlerrate, Sensitivität, Spezifität, Fehlalarme pro Stunde ADL (Aufnahmen mit Fehlalarm).
+
+    Keine Korrektur für viele Paare: Die Intervalle beschreiben die Größe des Unterschieds;
+    für die Entscheidung "signifikant" gelten die Holm-korrigierten Tests.
+
+    Schreibt vergleich_bootstrap.csv (eine Zeile je Paar) und gibt die Tabelle zurück.
+    """
+    subjects = np.unique(reference.subject)
+    subject_index = pd.Categorical(reference.subject, categories=subjects).codes
+    y = reference.is_fall.to_numpy()
+    adl_seconds = np.bincount(subject_index, weights=reference.duration_s.to_numpy(dtype=float) * (y == 0),
+                              minlength=len(subjects))
+    # counts[s, m, :] = (TP, FN, FP, TN) des Probanden s für Methode m
+    counts = np.zeros((len(subjects), len(methods), 4))
+    for m, method in enumerate(methods):
+        pred = predictions[method].pred.to_numpy()
+        for k, mask in enumerate(((y == 1) & (pred == 1), (y == 1) & (pred == 0),
+                                  (y == 0) & (pred == 1), (y == 0) & (pred == 0))):
+            counts[:, m, k] = np.bincount(subject_index, weights=mask, minlength=len(subjects))
+
+    def measures(tp, fn, fp, tn, seconds):
+        """Kennzahlen aus aufsummierten Zählwerten (funktioniert für Zahlen und Arrays)."""
+        return {"Fehlerrate": (fp + fn) / (tp + fn + fp + tn),
+                "Sensitivitaet": tp / (tp + fn),
+                "Spezifitaet": tn / (tn + fp),
+                "Fehlalarme_pro_Stunde": fp / (seconds / 3600)}
+
+    # Bootstrap: weights[b, s] = wie oft Proband s in Wiederholung b gezogen wurde.
+    rng = np.random.default_rng(config.RANDOM_STATE)
+    draws = rng.integers(0, len(subjects), size=(config.BOOTSTRAP_N, len(subjects)))
+    weights = np.zeros((config.BOOTSTRAP_N, len(subjects)))
+    np.add.at(weights, (np.arange(config.BOOTSTRAP_N)[:, None], draws), 1)
+    boot_counts = np.einsum("bs,smk->bmk", weights, counts)   # (B x Methoden x 4)
+    boot_seconds = weights @ adl_seconds
+    total_counts = counts.sum(axis=0)
+
+    rows = []
+    for method_a, method_b in combinations(methods, 2):
+        a, b = methods.index(method_a), methods.index(method_b)
+        point_a = measures(*total_counts[a], adl_seconds.sum())
+        point_b = measures(*total_counts[b], adl_seconds.sum())
+        with np.errstate(invalid="ignore", divide="ignore"):
+            boot_a = measures(*boot_counts[:, a].T, boot_seconds)
+            boot_b = measures(*boot_counts[:, b].T, boot_seconds)
+        row = dict(Methode_A=method_a, Methode_B=method_b)
+        for name in point_a:
+            difference = boot_a[name] - boot_b[name]
+            lower, upper = np.nanpercentile(difference, [2.5, 97.5])
+            row[f"{name}_Diff"] = point_a[name] - point_b[name]
+            row[f"{name}_KI_unten"] = lower
+            row[f"{name}_KI_oben"] = upper
+            row[f"{name}_KI_ohne_0"] = bool(lower > 0 or upper < 0)
+        rows.append(row)
+    table = pd.DataFrame(rows)
+    table.to_csv(config.RESULTS_DIR / "vergleich_bootstrap.csv", index=False, float_format="%.5f")
+    print(f"\n=== Bootstrap über Probanden ({config.BOOTSTRAP_N} Wiederholungen), "
+          f"Fehlerrate A - B mit 95-%-KI ===")
+    for _, row in table.iterrows():
+        print(f"  {row.Methode_A:>14s} - {row.Methode_B:<14s} {100 * row.Fehlerrate_Diff:+6.2f} %-Pkt. "
+              f"[{100 * row.Fehlerrate_KI_unten:+6.2f}; {100 * row.Fehlerrate_KI_oben:+6.2f}]"
+              + ("" if row.Fehlerrate_KI_ohne_0 else "   (0 im Intervall)"))
+    return table
+
+
+def robustness_overview():
+    """
+    Fasst die Wiederholungen mit mehreren Seeds von RF/Hybrid (03) und CNN (05) zusammen.
+
+    Liest vergleich_robustheit_je_seed.csv (aus 03) und cnn_robustheit_je_seed.csv (aus
+    05_cnn.py --seeds ...). Fehlt eine der Dateien, wird nur die vorhandene benutzt.
+    Schreibt vergleich_robustheit_alle.csv mit Mittelwert, Standardabweichung, Minimum
+    und Maximum je Methode. So stehen RF und CNN mit gleich vielen Seeds nebeneinander.
+    """
+    parts = [pd.read_csv(config.RESULTS_DIR / name)
+             for name in ("vergleich_robustheit_je_seed.csv", "cnn_robustheit_je_seed.csv")
+             if (config.RESULTS_DIR / name).exists()]
+    if not parts:
+        return
+    per_seed = pd.concat(parts, ignore_index=True)
+    columns = ["Fehler", "FP", "FN", "Sensitivitaet", "Spezifitaet", "F1", "Balanced_Accuracy"]
+    summary = per_seed.groupby("Methode", sort=False)[columns].agg(["mean", "std", "min", "max"])
+    german = {"mean": "Mittelwert", "std": "Std", "min": "Min", "max": "Max"}
+    summary.columns = [f"{column}_{german[statistic]}" for column, statistic in summary.columns]
+    summary.insert(0, "Seeds", per_seed.groupby("Methode", sort=False).Seed
+                   .apply(lambda s: " ".join(str(v) for v in sorted(s))))
+    summary.insert(0, "Anzahl_Seeds", per_seed.groupby("Methode", sort=False).Seed.nunique())
+    summary.to_csv(config.RESULTS_DIR / "vergleich_robustheit_alle.csv", float_format="%.4f")
+    print("\n=== Robustheit über Seeds (Fehler: Mittelwert ± Std, Min bis Max) ===")
+    for method, row in summary.iterrows():
+        print(f"  {method:14s} {row.Fehler_Mittelwert:6.1f} ± {row.Fehler_Std:4.1f} "
+              f"({row.Fehler_Min:.0f} bis {row.Fehler_Max:.0f}, {row.Anzahl_Seeds} Seeds)")
+
+
 def plot_per_subject(per_subject, methods):
     """Boxplot der Fehlerrate je Proband, eine Box pro Methode."""
     fig, ax = plt.subplots(figsize=(1.0 * len(methods) + 3, 4.5))
@@ -639,6 +752,8 @@ def main():
     print("\n=== Wilcoxon über Probanden (Holm-korrigiert) ===")
     print(wilcoxon_results[["Methode_A", "Methode_B", "A_besser", "B_besser", "p_Wert", "p_Holm"]]
           .to_string(index=False, float_format="%.4g"))
+    bootstrap_differences(reference, predictions, test_methods)
+    robustness_overview()
 
     decomposition(reference, predictions, methods)
     group_table(reference, predictions, methods)

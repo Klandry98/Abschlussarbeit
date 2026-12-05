@@ -184,8 +184,9 @@ def swd_candidates(signal):
         signal: Array (n x 6) bei config.FS.
 
     Rückgabe:
-        dict mit Arrays je Kandidat: acc_peak (|a| bei t), gyro_max (max |w| in t ± 1 s),
-        tilt_deg (Lageänderung), freefall_min (min |a| in [t-1 s, t]).
+        dict mit Arrays je Kandidat: index (Messwert t), acc_peak (|a| bei t),
+        gyro_max (max |w| in t ± 1 s), tilt_deg (Lageänderung), freefall_min (min |a| in [t-1 s, t]).
+        index wird nur von 07_ereignisse.py gebraucht (Alarmzeitpunkt).
     """
     fs = config.FS
     acc = signal[:, 0:3].astype(float)
@@ -210,7 +211,7 @@ def swd_candidates(signal):
             start, stop = clamp(stop - 1), clamp(stop - 1) + 1   # nächsten Messwert nehmen
         return (acc_cumsum[stop] - acc_cumsum[start]) / (stop - start)
 
-    rows = dict(acc_peak=[], gyro_max=[], tilt_deg=[], freefall_min=[])
+    rows = dict(index=[], acc_peak=[], gyro_max=[], tilt_deg=[], freefall_min=[])
     for t in peaks:
         before = mean_vector(t + int(config.SWD_PRE_WINDOW_S[0] * fs), t + int(config.SWD_PRE_WINDOW_S[1] * fs))
         after = mean_vector(t + int(config.SWD_POST_WINDOW_S[0] * fs), t + int(config.SWD_POST_WINDOW_S[1] * fs))
@@ -218,6 +219,7 @@ def swd_candidates(signal):
         half = int(config.SWD_GYRO_HALF_WINDOW_S * fs)
         ff_start = clamp(t + int(config.SWD_FREEFALL_WINDOW_S[0] * fs))
         ff_stop = clamp(t + int(config.SWD_FREEFALL_WINDOW_S[1] * fs)) + 1   # t selbst gehört dazu
+        rows["index"].append(t)
         rows["acc_peak"].append(acc_mag[t])
         rows["gyro_max"].append(gyro_mag[clamp(t - half):clamp(t + half + 1)].max())
         rows["tilt_deg"].append(np.degrees(np.arccos(np.clip(cos_angle, -1, 1))))

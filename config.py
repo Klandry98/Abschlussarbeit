@@ -114,6 +114,16 @@ ROBUSTNESS_SEEDS = [42, 43, 44, 45, 46]
 # Statistik
 # ---------------------------------------------------------------------------
 ALPHA = 0.05   # Signifikanzniveau für alle Tests (nach Holm-Korrektur)
+# Bootstrap über Probanden (04_vergleich.py): Anzahl Wiederholungen für die 95-%-Intervalle
+# der Unterschiede zwischen zwei Methoden.
+BOOTSTRAP_N = 10000
+
+# ---------------------------------------------------------------------------
+# Ereignisebene (07_ereignisse.py)
+# ---------------------------------------------------------------------------
+# Sperrzeit nach einem Alarm: Weitere Alarmfenster innerhalb dieser Zeit gehören zum
+# selben Alarmereignis (das Gerät würde nicht zweimal hintereinander alarmieren).
+ALARM_SPERRZEIT_S = 10.0
 
 # ---------------------------------------------------------------------------
 # Grafiken

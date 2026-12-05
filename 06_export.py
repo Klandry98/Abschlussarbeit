@@ -18,10 +18,14 @@ Ablauf (ohne Optionen):
     4. Python-Referenz auf genau diesen (gerundeten) Daten berechnen.
     5. C-Code mit gcc auf dem PC übersetzen, ausführen und mit Python vergleichen.
     6. Vorlagen results/ff3_messungen.csv und results/ff3_modellgroessen.csv schreiben.
+       Die Modellgröße ist die ÜBERSETZTE Größe (Flash), nicht die Größe des Quelltextes:
+       mit arm-none-eabi-gcc aus dem Arduino-Kern, falls installiert, sonst mit gcc als Näherung.
 
 Weitere Aufrufe nach dem Board-Lauf:
     python 06_export.py --serial-log firmware/serial_alle.txt     Board gegen Python, Latenzen eintragen
     python 06_export.py --speicher-logs firmware/build_logs       Flash/RAM aus arduino-cli eintragen
+                                                                  (berechnet auch ff3_modellgroessen.csv neu)
+Alles in einem Durchgang: firmware/board_messung.sh (siehe firmware/README.md).
 
 Kein Datenleck: Die Modelle sind ohne den Holdout-Probanden trainiert, die Schwellen
 stammen aus dem LOSO-Fold dieses Probanden. Damit sind die Board-Ergebnisse direkt mit
@@ -32,7 +36,10 @@ import importlib.util
 import math
 import pickle
 import re
+import shutil
 import subprocess
+import tempfile
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -115,29 +122,81 @@ def load_holdout_models(holdout):
 
 def export_random_forests(models):
     """
-    Exportiert beide Random Forests mit emlearn nach C und sammelt Kennzahlen.
+    Exportiert beide Random Forests mit emlearn nach C (firmware/sturz_benchmark/rf_*_model.h).
 
     leaf_bits=8: In den Blättern stehen die Klassenanteile (8 bit), und der Wald
     mittelt sie wie predict_proba in scikit-learn. Ohne diese Option würde emlearn
     nur mehrheitlich abstimmen.
-
-    Rückgabe:
-        Liste von dicts (eine Zeile je Modell) für ff3_modellgroessen.csv.
     """
     import emlearn   # erst hier importieren: nur dieses Skript braucht emlearn
 
+    for fs_name, info in models.items():
+        converted = emlearn.convert(info["model"], method="inline", dtype="float", leaf_bits=8)
+        converted.save(name=f"rf_{fs_name}", file=str(SKETCH_DIR / f"rf_{fs_name}_model.h"))
+
+
+def find_compiler():
+    """
+    Sucht den ARM-Compiler des Arduino-Kerns (arduino:mbed_nano), sonst gcc des PCs.
+
+    Rückgabe:
+        (Pfad zum Compiler, Pfad zu size, Compilerflags, Beschreibung)
+    """
+    candidates = [shutil.which("arm-none-eabi-gcc")]
+    candidates += sorted(str(p) for p in (Path.home() / ".arduino15/packages/arduino/tools/arm-none-eabi-gcc")
+                         .glob("*/bin/arm-none-eabi-gcc"))
+    for compiler in filter(None, candidates):
+        size_tool = Path(compiler).with_name("arm-none-eabi-size")
+        if size_tool.exists():
+            # Flags wie im Arduino-Kern für den Nano 33 BLE (Cortex-M4F)
+            flags = ["-Os", "-mcpu=cortex-m4", "-mthumb", "-mfloat-abi=softfp", "-mfpu=fpv4-sp-d16"]
+            return compiler, str(size_tool), flags, "arm-none-eabi-gcc -Os (Cortex-M4F)"
+    return "gcc", "size", ["-Os"], "gcc -Os (PC, x86-64, nur Näherung)"
+
+
+def compiled_size(header, function_prefix, n_features):
+    """
+    Übersetzt einen Modell-Header allein und misst, wie viel Speicher er belegt.
+
+    Die Größe der .h-Datei (Quelltext) sagt wenig: Sie enthält Einrückungen und
+    Kommazahlen als Text. Entscheidend ist, was nach dem Übersetzen im Flash landet.
+    Dazu wird eine kleine C-Datei übersetzt, die nur predict_proba aufruft;
+    "size" liefert dann text (Code und Konstanten), data und bss.
+
+    Rückgabe:
+        dict mit Flash_Byte (text + data), RAM_statisch_Byte (data + bss) und Compiler.
+    """
+    compiler, size_tool, flags, description = find_compiler()
+    with tempfile.TemporaryDirectory() as folder:
+        source, obj = Path(folder) / "groesse.c", Path(folder) / "groesse.o"
+        source.write_text(f'#include "{header.name}"\n'
+                          f"void sturz_groesse(const float *x, float *out)\n"
+                          f"{{ {function_prefix}_predict_proba(x, {n_features}, out, 2); }}\n", encoding="utf-8")
+        subprocess.run([compiler, *flags, "-c", "-I", str(header.parent), str(source), "-o", str(obj)],
+                       check=True)
+        output = subprocess.run([size_tool, str(obj)], capture_output=True, text=True, check=True).stdout
+    text, data, bss = (int(v) for v in output.splitlines()[1].split()[:3])
+    return dict(Flash_Byte=text + data, RAM_statisch_Byte=data + bss, Compiler=description)
+
+
+def model_size_rows(models):
+    """
+    Kennzahlen der exportierten Random Forests für ff3_modellgroessen.csv.
+
+    Quelltext_Byte ist nur zur Information; maßgeblich ist Flash_Byte (übersetzt).
+    """
     rows = []
     for fs_name, info in models.items():
         rf = info["model"]
-        converted = emlearn.convert(rf, method="inline", dtype="float", leaf_bits=8)
         path = SKETCH_DIR / f"rf_{fs_name}_model.h"
-        converted.save(name=f"rf_{fs_name}", file=str(path))
-        rows.append(dict(Modell=f"RF_{fs_name}", Art="Random Forest (emlearn, inline, float)",
-                         Baeume=len(rf.estimators_),
-                         Knoten_gesamt=int(sum(e.tree_.node_count for e in rf.estimators_)),
-                         Tiefe_max=int(max(e.tree_.max_depth for e in rf.estimators_)),
-                         Merkmale=len(info["features"]), Datei=path.name,
-                         Dateigroesse_Byte=path.stat().st_size))
+        row = dict(Modell=f"RF_{fs_name}", Art="Random Forest (emlearn, inline, float)",
+                   Baeume=len(rf.estimators_),
+                   Knoten_gesamt=int(sum(e.tree_.node_count for e in rf.estimators_)),
+                   Tiefe_max=int(max(e.tree_.max_depth for e in rf.estimators_)),
+                   Merkmale=len(info["features"]), Datei=path.name)
+        row.update(compiled_size(path, f"rf_{fs_name}", len(info["features"])))
+        row["Quelltext_Byte"] = path.stat().st_size
+        rows.append(row)
     return rows
 
 
@@ -379,14 +438,26 @@ def run_host_test():
 
 
 def write_model_sizes(rf_rows):
-    """Schreibt results/ff3_modellgroessen.csv (RF-Kennzahlen und, falls vorhanden, CNN int8)."""
+    """
+    Schreibt results/ff3_modellgroessen.csv: RF übersetzt (Flash, RAM) und CNN int8.
+
+    Beim CNN ist die .tflite-Datei selbst das, was als Konstante in den Flash kommt
+    (Gewichte und Graph). Die Laufzeitbibliothek TensorFlow Lite Micro und der
+    Arbeitsspeicher für die Zwischenergebnisse (Tensor-Arena) kommen hinzu und sind
+    hier NICHT enthalten.
+    """
     rows = list(rf_rows)
     for name in ("acc", "acc_gyro"):
         path = config.MODELS_DIR / f"cnn_{name}_int8.tflite"
         if path.exists():
-            rows.append(dict(Modell=f"CNN_{name}_int8", Art="1D-CNN int8 (TFLite, nur Größenvergleich)",
-                             Datei=path.name, Dateigroesse_Byte=path.stat().st_size))
-    pd.DataFrame(rows).to_csv(config.RESULTS_DIR / "ff3_modellgroessen.csv", index=False)
+            rows.append(dict(Modell=f"CNN_{name}_int8",
+                             Art="1D-CNN int8 (TFLite-Datei, ohne TFLM-Laufzeit und Tensor-Arena)",
+                             Datei=path.name, Flash_Byte=path.stat().st_size,
+                             Compiler="keine (Datei wird unverändert eingebunden)"))
+    # convert_dtypes: Ganzzahlen bleiben Ganzzahlen, auch wenn beim CNN Felder leer sind (50 statt 50.0).
+    table = pd.DataFrame(rows).convert_dtypes()
+    table.to_csv(config.RESULTS_DIR / "ff3_modellgroessen.csv", index=False)
+    print(table[["Modell", "Flash_Byte", "RAM_statisch_Byte", "Compiler"]].to_string(index=False))
 
 
 def load_ff3_table():
@@ -508,11 +579,13 @@ def main():
         evaluate_serial_log(config.PROJECT_DIR / args.serial_log, reference)
     if args.speicher_logs:
         evaluate_memory_logs(config.PROJECT_DIR / args.speicher_logs)
+        print("\nÜbersetzte Modellgrößen (nach der Arduino-Installation mit dem ARM-Compiler):")
+        write_model_sizes(model_size_rows(models))
     if args.serial_log or args.speicher_logs:
         return
 
     print("Exportiere Random Forests mit emlearn ...")
-    rf_rows = export_random_forests(models)
+    export_random_forests(models)
     write_config_header(thresholds, models, holdout)
     write_testdata_header(window_info, windows_q, recording_info, recordings_q, holdout)
     window_info.to_csv(FIRMWARE_DIR / "testfenster_info.csv", index_label="Index")
@@ -530,7 +603,8 @@ def main():
     print("\n=== C-Code (PC) gegen Python ===")
     print(agreement.to_string(index=False, float_format="%.4f"))
 
-    write_model_sizes(rf_rows)
+    print("\nÜbersetzte Modellgrößen:")
+    write_model_sizes(model_size_rows(models))
     table = load_ff3_table()
     save_ff3_table(table)
     print(f"\nVorlage {config.RESULTS_DIR / 'ff3_messungen.csv'} bereit, "

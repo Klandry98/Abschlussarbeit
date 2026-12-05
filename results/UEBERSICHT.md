@@ -49,6 +49,7 @@ FF = Forschungsfrage, "-" = Hilfsdatei ohne eigene Forschungsfrage.
 | `cnn_fehler_pro_aktivitaet.csv` | Fehlerrate je Aktivität | FF2 |
 | `cnn_architektur.txt` | Schichten, Parameter, Größe des int8-Modells | FF3 |
 | `cnn_verlauf.csv` | beste Epoche und Validierungsprobanden je Fold | - |
+| `cnn_robustheit.csv`, `cnn_robustheit_je_seed.csv` | LOSO mit 5 Seeds (42 bis 46, nur float), wie beim RF | FF2 |
 
 ## Vergleich (04)
 
@@ -61,6 +62,9 @@ FF = Forschungsfrage, "-" = Hilfsdatei ohne eigene Forschungsfrage.
 | `vergleich_heatmap_ml` | nur RF, Hybrid, CNN (Skala 0 bis 0,15) | FF2 |
 | `vergleich_mcnemar.csv` | exakter McNemar-Test je Methodenpaar, mit Holm-Korrektur | **FF2** |
 | `vergleich_wilcoxon.csv` | Wilcoxon-Test über die 38 Probanden je Methodenpaar, mit Holm-Korrektur | **FF2** |
+| `vergleich_bootstrap.csv` | Unterschied A - B je Methodenpaar (Fehlerrate, Sensitivität, Spezifität, Fehlalarme/h) mit 95-%-Bootstrap-Intervall über Probanden | **FF2** |
+| `vergleich_robustheit_alle.csv` | RF, Hybrid und CNN über 5 Seeds: Mittelwert, Std, Min, Max | **FF2** |
+| `vergleich_fehlalarme_pro_stunde.csv` | ADL-Aufnahmen mit Fehlalarm je Stunde ADL (Untergrenze) | FF2 |
 | `vergleich_zerlegung.txt` / `.csv` | 2x2-Design: Modell- und Sensoreffekte, getrennt nach FP und FN | **FF2** |
 | `vergleich_pro_proband.csv` / `.pdf` | Fehlerrate, FP und FN je Proband; Boxplot | FF2 |
 | `vergleich_gruppen.csv` | Sensitivität und Spezifität je Altersgruppe (mit Hinweis auf SE06) | FF2 |
@@ -76,7 +80,15 @@ FF = Forschungsfrage, "-" = Hilfsdatei ohne eigene Forschungsfrage.
 | Datei | Inhalt | FF |
 |---|---|---|
 | `ff3_messungen.csv` | Flash, RAM, Latenz und Übereinstimmung Board gegen Python je Methode (wird nach dem Board-Lauf gefüllt) | **FF3** |
-| `ff3_modellgroessen.csv` | Bäume, Knoten, Tiefe, Headergröße; Größe des CNN int8 zum Vergleich | FF3 |
+| `ff3_modellgroessen.csv` | Bäume, Knoten, Tiefe; **übersetzte** Größe (Flash, statischer RAM) mit Angabe des Compilers; Quelltextgröße nur zur Information; CNN int8 (.tflite) zum Vergleich | FF3 |
 | `ff3_gleichheit_host.csv` | C-Code auf dem PC gegen Python (Holdout SA01) | FF3 |
 | `ff3_gleichheit_board.csv` | Board gegen Python (nach dem Board-Lauf) | FF3 |
 | `ff3_speicher_builds.csv` | Flash und RAM je Build (nach `build_all.sh`) | FF3 |
+
+## Ereignisebene (07)
+
+| Datei | Inhalt | FF |
+|---|---|---|
+| `ereignis_fehlalarme_pro_stunde.csv` | Fehlalarm-Ereignisse je Stunde ADL (Sperrzeit 10 s), daneben Aufnahmen mit Fehlalarm je Stunde | FF2 |
+| `ereignis_alarmzeitpunkt.csv` | Zeit vom Aufprall bis zum ersten Alarm (Median, Quartile, Anteile vor dem Aufprall, bis 1 s, bis 3 s) | FF2, FF3 |
+| `ereignis_je_aufnahme.csv` | je Aufnahme und Methode: Alarmfenster, Ereignisse, erster Alarm, Aufprall | - |

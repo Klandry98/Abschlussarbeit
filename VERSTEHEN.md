@@ -34,6 +34,9 @@ SisFall-Textdateien
         │
         ▼
 06_export.py            Schwelle und RF nach C für den Arduino ──► firmware/, ff3_*.csv
+        │
+        ▼
+07_ereignisse.py        Wann kommt der Alarm? Fehlalarme pro Stunde ──► ereignis_*.csv
 ```
 
 Die Hilfsdateien werden nicht selbst gestartet, die Skripte benutzen sie wie einen Werkzeugkasten:
@@ -61,14 +64,21 @@ Die Hilfsdateien werden nicht selbst gestartet, die Skripte benutzen sie wie ein
 - Regel: **Alarm, wenn die Beschleunigung in einem Fenster über T_a liegt**
   (Variante mit Gyro: *und* die Drehrate über T_w).
 - Welche Schwelle ist die beste? Das Programm probiert alle Werte von 1,2 bis 6,0 g aus
-  und nimmt den, bei dem die meisten Aufnahmen richtig erkannt werden.
+  (mit Gyro zusätzlich 0 bis 500 °/s) und nimmt den, bei dem die **balancierte Genauigkeit**
+  am höchsten ist: der Mittelwert aus Sensitivität und Spezifität. Das ist nicht dasselbe
+  wie „die meisten Aufnahmen richtig“: Stürze und Alltag zählen so gleich viel, auch wenn es
+  mehr ADL- als Sturzaufnahmen gibt.
+- Gesucht wird nur auf den 37 Trainingspersonen (LOSO), die Testperson ist nie dabei.
 
 ### 3. Methode 2: Random Forest (`03_random_forest.py`)
 - Pro Fenster werden **13 bzw. 20 Kennzahlen** berechnet: Mittelwert, stärkste Spitze,
   wie stark es schwankt, wie sehr sich die Lage geändert hat (Kippwinkel) usw.
 - Der **Random Forest** besteht aus 50 Entscheidungsbäumen. Jeder Baum stellt Ja/Nein-Fragen
-  („Spitze größer als 3 g?“, „Lage um mehr als 60° geändert?“) und stimmt ab.
-  Mehr als die Hälfte der Stimmen für „Sturz“ heißt Alarm.
+  („Spitze größer als 3 g?“, „Lage um mehr als 60° geändert?“) und landet in einem Blatt.
+  Das Blatt liefert keine Ja/Nein-Stimme, sondern eine **Wahrscheinlichkeit** für „Sturz“
+  (Anteil der Sturzfenster, die im Training dort gelandet sind, z. B. 0,8).
+  Der Wald **mittelt** diese Wahrscheinlichkeiten über alle 50 Bäume. Ist der Mittelwert
+  mindestens 0,5, gibt das Fenster Alarm.
 - **Hybrid:** Vor den Random Forest kommt eine einfache Schwelle als Türsteher. Nur wenn die
   Beschleunigung überhaupt hoch genug ist, wird der (rechenintensivere) Random Forest gefragt.
   Das spart auf dem Gerät Energie, denn er läuft nur in ca. 20 % der Fenster.
@@ -89,12 +99,25 @@ Die Hilfsdateien werden nicht selbst gestartet, die Skripte benutzen sie wie ein
 - **Wilcoxon-Test:** dieselbe Frage, aber jede Person zählt nur einmal (fairer, weil Aufnahmen
   derselben Person sich ähneln). **Holm-Korrektur:** Wer viele Tests macht, findet sonst zufällig
   „Treffer“; Holm macht die Schwelle entsprechend strenger.
+- **Bootstrap-Intervalle:** Die Tests sagen nur, *ob* zwei Methoden verschieden sind. Das Intervall
+  sagt, *wie groß* der Unterschied ist. Dazu werden 10 000-mal 38 Personen mit Zurücklegen gezogen
+  und der Unterschied jedes Mal neu berechnet. Liegt 0 im Intervall, ist kein Unterschied gesichert.
+- **Mehrere Seeds:** RF und CNN hängen vom Zufall ab (Startwerte). Beide werden deshalb mit
+  5 Seeds wiederholt; verglichen werden Mittelwert und Streuung, nicht ein einzelner Lauf.
 - **Zerlegung:** Was bringt das **bessere Verfahren** (RF statt Schwelle), was der **zusätzliche
   Sensor** (Gyroskop)? Beides wird einzeln gezeigt, weil das Gyroskop beim RF nichts bringt.
 
 ### 5. Auf das Board (`06_export.py`, `firmware/`)
 - Schwelle und Random Forest werden in C übersetzt. Am PC wurde geprüft: Der C-Code entscheidet
   in 100 % der Testfälle genau wie Python. Auf dem Arduino werden dann Rechenzeit und Speicher gemessen.
+- Größe eines Random Forest: Die C-Datei ist ca. 850 KB groß, aber das ist nur **Text**.
+  Übersetzt belegt er ca. 100 KB Flash (Näherung mit dem PC-Compiler; der genaue Wert für den
+  Arduino entsteht bei der Board-Messung).
+
+### 6. Ereignisse (`07_ereignisse.py`)
+- Die Hauptauswertung sagt je Aufnahme nur „Alarm ja/nein“. Hier wird nachgespielt, **wann** der
+  Alarm kommt (Zeit vom Aufprall bis zum Alarm) und **wie oft** es im Alltag Fehlalarm gibt
+  (pro Stunde; Alarme innerhalb von 10 s zählen als einer).
 
 ## Wichtige Begriffe
 

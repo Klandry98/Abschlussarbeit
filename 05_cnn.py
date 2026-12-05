@@ -22,13 +22,20 @@ Daten für die int8-Quantisierung nur aus den Trainingsprobanden.
 Aufruf:
     python 05_cnn.py               (alle 38 Folds)
     python 05_cnn.py --folds 2     (schneller Testlauf mit 2 Folds, schreibt cnn_testlauf_*.csv)
+    python 05_cnn.py --seeds 43 44 45 46
+                                   (Robustheit wie beim RF: LOSO je Seed, nur float, ca. 35 min
+                                    je Seed; ändert die Hauptergebnisse nicht. Seed 42 kommt aus
+                                    dem Hauptlauf; mit "--seeds 42 ..." wird er neu gerechnet und
+                                    mit dem Hauptlauf verglichen)
 
 Ergebnisse in results/:
     predictions_CNN_acc.csv, predictions_CNN_acc_gyro.csv,
     predictions_CNN_acc_int8.csv, predictions_CNN_acc_gyro_int8.csv  (mit Spalte score)
     cnn_kennzahlen.csv, cnn_architektur.txt, cnn_verlauf.csv
+    cnn_robustheit_je_seed.csv, cnn_robustheit.csv   (nur mit --seeds)
 Modelle in models/: cnn_<satz>_int8.tflite und cnn_<satz>_normierung.npz
 (auf allen Daten trainiert, nur Größenvergleich)
+Fensterwahrscheinlichkeiten für 07_ereignisse.py: cache/cnn_fenster_seed<seed>.npz
 """
 import argparse
 import os
@@ -67,23 +74,25 @@ def build_raw_windows(meta, signals, rng):
 
     Rückgabe:
         dict mit train_windows (k x 100 x 6), train_labels, train_rec_ids,
-        eval_windows, eval_rec_ids.
+        eval_windows, eval_rec_ids, eval_starts (erster Messwert je Auswertefenster).
     """
     window_len, step_len = window_params()
     train_windows, train_labels, train_rec_ids = [], [], []
-    eval_windows, eval_rec_ids = [], []
+    eval_windows, eval_rec_ids, eval_starts = [], [], []
     for rec, (signal, is_fall) in enumerate(zip(signals, meta.is_fall.to_numpy())):
         peak_index = int(np.argmax(acc_magnitude(signal)))
         starts = sliding_starts(len(signal), window_len, step_len)
         eval_windows.append(make_windows(signal, starts, window_len).astype(np.float32))
         eval_rec_ids.append(np.full(len(starts), rec))
+        eval_starts.append(np.asarray(starts))
         train_starts = training_window_starts(len(signal), peak_index, is_fall, starts, rng)
         train_windows.append(make_windows(signal, train_starts, window_len).astype(np.float32))
         train_labels.append(np.full(len(train_starts), is_fall))
         train_rec_ids.append(np.full(len(train_starts), rec))
     return dict(train_windows=np.concatenate(train_windows), train_labels=np.concatenate(train_labels),
                 train_rec_ids=np.concatenate(train_rec_ids),
-                eval_windows=np.concatenate(eval_windows), eval_rec_ids=np.concatenate(eval_rec_ids))
+                eval_windows=np.concatenate(eval_windows), eval_rec_ids=np.concatenate(eval_rec_ids),
+                eval_starts=np.concatenate(eval_starts))
 
 
 def channel_normalization(fit_windows):
@@ -236,30 +245,36 @@ def train_fold(windows, channels, is_fit, is_val, seed):
     return model, best_epoch, (mean, std)
 
 
-def main():
-    """LOSO für beide Kanalvarianten, Float- und int8-Auswertung, Ausgabe aller Ergebnisse."""
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--folds", type=int, default=None,
-                        help="nur die ersten N Folds (Testlauf, schreibt keine predictions_CNN_*.csv)")
-    args = parser.parse_args()
+def run_loso(meta, signals, seed, subjects, with_int8=True):
+    """
+    Ein vollständiger LOSO-Durchlauf für beide Kanalvarianten mit einem Seed.
 
-    tf.config.experimental.enable_op_determinism()   # gleiche Ergebnisse bei jedem Lauf
-    meta, signals = load_dataset()
-    y = meta.is_fall.to_numpy()
+    Der Seed bestimmt (wie beim Random Forest in 03) alles, was zufällig ist:
+    die Auswahl der Trainingsfenster, die Validierungsprobanden je Fold, die
+    Startgewichte des Netzes und die Kalibrierfenster für int8. Mit
+    seed = config.RANDOM_STATE entsteht genau der Hauptlauf.
+
+    Parameter:
+        meta, signals: Datensatz.
+        seed:          Startwert.
+        subjects:      Testprobanden (alle oder bei --folds nur die ersten N).
+        with_int8:     False = int8-Quantisierung überspringen (schneller, für --seeds).
+
+    Rückgabe:
+        dict mit windows (aus build_raw_windows), probabilities ({Methode: p je
+        Auswertefenster, NaN = nicht getestet}), history_rows und model_sizes.
+    """
     subject_of_rec = meta.subject.to_numpy()
-    rng = np.random.default_rng(config.RANDOM_STATE)
-
-    print("Erzeuge Fenster ...")
+    rng = np.random.default_rng(seed)
+    print(f"Erzeuge Fenster (Seed {seed}) ...")
     windows = build_raw_windows(meta, signals, rng)
     train_subjects = subject_of_rec[windows["train_rec_ids"]]
     eval_subjects = subject_of_rec[windows["eval_rec_ids"]]
     print(f"  Trainingsfenster: {len(windows['train_labels'])}, Auswertefenster: {len(eval_subjects)}")
 
-    subjects = np.unique(subject_of_rec)
-    if args.folds:
-        subjects = subjects[:args.folds]
+    suffixes = ("", "_int8") if with_int8 else ("",)
     probabilities = {f"CNN_{name}{suffix}": np.full(len(eval_subjects), np.nan)
-                     for name in CHANNEL_SETS for suffix in ("", "_int8")}
+                     for name in CHANNEL_SETS for suffix in suffixes}
     history_rows = []
     model_sizes = {}
     start_time = time.time()
@@ -267,7 +282,7 @@ def main():
     for fold, test_subject in enumerate(subjects, 1):
         # Validierungsprobanden zufällig, aber fest (Seed je Fold) aus den Trainingsprobanden ziehen.
         candidates = np.array([s for s in np.unique(subject_of_rec) if s != test_subject])
-        fold_rng = np.random.default_rng(config.RANDOM_STATE + fold)
+        fold_rng = np.random.default_rng(seed + fold)
         validation_subjects = fold_rng.choice(candidates, size=N_VALIDATION_SUBJECTS, replace=False)
         is_train = train_subjects != test_subject
         is_val = is_train & np.isin(train_subjects, validation_subjects)
@@ -276,39 +291,153 @@ def main():
         assert not np.any(train_subjects[is_train] == test_subject)   # Sicherheitsprüfung
 
         for name, channels in CHANNEL_SETS.items():
-            model, best_epoch, (mean, std) = train_fold(windows, channels, is_fit, is_val,
-                                                        config.RANDOM_STATE)
+            model, best_epoch, (mean, std) = train_fold(windows, channels, is_fit, is_val, seed)
             x_test = (windows["eval_windows"][is_test_window][:, :, channels] - mean) / std
             probabilities[f"CNN_{name}"][is_test_window] = model.predict(
                 x_test, batch_size=4096, verbose=0).ravel()
 
-            # int8: repräsentative Daten nur aus den Lernfenstern dieses Folds.
-            fit_windows = (windows["train_windows"][is_fit][:, :, channels] - mean) / std
-            representative = representative_sample(fit_windows, windows["train_labels"][is_fit], fold_rng)
-            tflite_bytes = convert_int8(model, representative)
-            model_sizes[name] = len(tflite_bytes)
-            probabilities[f"CNN_{name}_int8"][is_test_window] = predict_int8(tflite_bytes, x_test)
-            history_rows.append(dict(Fold=fold, Testproband=test_subject, Variante=name,
+            if with_int8:
+                # int8: repräsentative Daten nur aus den Lernfenstern dieses Folds.
+                fit_windows = (windows["train_windows"][is_fit][:, :, channels] - mean) / std
+                representative = representative_sample(fit_windows, windows["train_labels"][is_fit],
+                                                       fold_rng)
+                tflite_bytes = convert_int8(model, representative)
+                model_sizes[name] = len(tflite_bytes)
+                probabilities[f"CNN_{name}_int8"][is_test_window] = predict_int8(tflite_bytes, x_test)
+            history_rows.append(dict(Seed=seed, Fold=fold, Testproband=test_subject, Variante=name,
                                      Validierungsprobanden=" ".join(validation_subjects),
                                      beste_Epoche=best_epoch))
-        print(f"  Fold {fold:2d}/{len(subjects)} ({test_subject}) fertig, {time.time() - start_time:.0f} s")
-
-    pd.DataFrame(history_rows).to_csv(config.RESULTS_DIR / "cnn_verlauf.csv", index=False)
+        print(f"  Seed {seed}, Fold {fold:2d}/{len(subjects)} ({test_subject}) fertig, "
+              f"{time.time() - start_time:.0f} s")
     seconds_per_fold = (time.time() - start_time) / len(subjects)
     print(f"  Zeit je Fold: {seconds_per_fold:.0f} s, geschätzt für 38 Folds: "
           f"{38 * seconds_per_fold / 60:.0f} min")
+    return dict(windows=windows, probabilities=probabilities, history_rows=history_rows,
+                model_sizes=model_sizes)
 
-    # Aufnahme-Vorhersagen. Bei einem Testlauf nur die getesteten Aufnahmen auswerten.
-    is_tested_rec = np.isin(subject_of_rec, subjects)
-    summary = {}
-    activity_tables = []
+
+def recording_results(meta, windows, probabilities, tested_recordings):
+    """
+    Aufnahme-Vorhersagen aus den Fensterwahrscheinlichkeiten.
+
+    Rückgabe:
+        {Methode: (alarm je Aufnahme, score je Aufnahme, Kennzahlen auf den getesteten Aufnahmen)}
+    """
+    y = meta.is_fall.to_numpy()
+    results = {}
     for method_name, window_probability in probabilities.items():
         tested_windows = ~np.isnan(window_probability)
         score = recording_max(np.nan_to_num(window_probability), windows["eval_rec_ids"], len(meta))
         alarm = np.zeros(len(meta), dtype=int)
         np.maximum.at(alarm, windows["eval_rec_ids"][tested_windows],
                       (window_probability[tested_windows] >= PROBABILITY_THRESHOLD).astype(int))
-        metric_values = metrics(y[is_tested_rec], alarm[is_tested_rec])
+        results[method_name] = (alarm, score, metrics(y[tested_recordings], alarm[tested_recordings]))
+    return results
+
+
+def save_window_probabilities(windows, probabilities, seed):
+    """
+    Speichert die Fensterwahrscheinlichkeiten (für 07_ereignisse.py) in cache/.
+
+    Gespeichert werden Aufnahme und Start je Auswertefenster und p je Methode.
+    """
+    config.CACHE_DIR.mkdir(exist_ok=True)
+    path = config.CACHE_DIR / f"cnn_fenster_seed{seed}.npz"
+    np.savez_compressed(path, eval_rec_ids=windows["eval_rec_ids"], eval_starts=windows["eval_starts"],
+                        **{name: p.astype(np.float32) for name, p in probabilities.items()})
+    print(f"  Fensterwahrscheinlichkeiten gespeichert: {path}")
+
+
+def run_seeds(meta, signals, seeds):
+    """
+    Robustheit: kompletter LOSO-Durchlauf (nur float, ohne int8) für jeden Seed.
+
+    Gegenstück zu vergleich_robustheit_je_seed.csv des Random Forest (03). Erst mit
+    gleich vielen Seeds ist der Vergleich RF gegen CNN fair, weil beide Verfahren
+    vom Zufall abhängen. Die Hauptergebnisse (predictions_CNN_*.csv) bleiben unberührt.
+    Ist config.RANDOM_STATE unter den Seeds, wird geprüft, ob der Hauptlauf exakt
+    wiederholt wird.
+
+    Schreibt cnn_robustheit_je_seed.csv und cnn_robustheit.csv (gleicher Aufbau wie bei 03).
+    """
+    subjects = np.unique(meta.subject.to_numpy())
+    all_recordings = np.ones(len(meta), dtype=bool)
+    rows = []
+    if config.RANDOM_STATE not in seeds:
+        # Hauptseed nicht neu rechnen: Werte aus dem Hauptlauf (predictions_CNN_*.csv) übernehmen.
+        for name in CHANNEL_SETS:
+            main_file = config.RESULTS_DIR / f"predictions_CNN_{name}.csv"
+            if not main_file.exists():
+                raise SystemExit(f"{main_file.name} fehlt: zuerst python 05_cnn.py oder "
+                                 f"Seed {config.RANDOM_STATE} in --seeds aufnehmen.")
+            metric_values = metrics(meta.is_fall.to_numpy(), pd.read_csv(main_file).pred.to_numpy())
+            rows.append(dict(Seed=config.RANDOM_STATE, Methode=f"CNN_{name}",
+                             Fehler=metric_values["FP"] + metric_values["FN"], FP=metric_values["FP"],
+                             FN=metric_values["FN"], Sensitivitaet=metric_values["Sensitivitaet"],
+                             Spezifitaet=metric_values["Spezifitaet"], F1=metric_values["F1"],
+                             Balanced_Accuracy=metric_values["Balanced_Accuracy"]))
+        print(f"Seed {config.RANDOM_STATE}: Werte aus dem Hauptlauf übernommen.")
+    for seed in seeds:
+        loso = run_loso(meta, signals, seed, subjects, with_int8=False)
+        save_window_probabilities(loso["windows"], loso["probabilities"], seed)
+        for method_name, (alarm, _, metric_values) in recording_results(
+                meta, loso["windows"], loso["probabilities"], all_recordings).items():
+            print_metrics(f"{method_name} (Seed {seed})", metric_values)
+            rows.append(dict(Seed=seed, Methode=method_name, Fehler=metric_values["FP"] + metric_values["FN"],
+                             FP=metric_values["FP"], FN=metric_values["FN"],
+                             Sensitivitaet=metric_values["Sensitivitaet"],
+                             Spezifitaet=metric_values["Spezifitaet"], F1=metric_values["F1"],
+                             Balanced_Accuracy=metric_values["Balanced_Accuracy"]))
+            main_file = config.RESULTS_DIR / f"predictions_{method_name}.csv"
+            if seed == config.RANDOM_STATE and main_file.exists():
+                n_different = int((pd.read_csv(main_file).pred.to_numpy() != alarm).sum())
+                print(f"  Prüfung gegen den Hauptlauf ({main_file.name}): "
+                      f"{n_different} abweichende Aufnahmen")
+        # Nach jedem Seed speichern, damit ein Abbruch nicht alles verwirft.
+        per_seed = pd.DataFrame(rows)
+        per_seed.to_csv(config.RESULTS_DIR / "cnn_robustheit_je_seed.csv", index=False, float_format="%.4f")
+        value_columns = [c for c in per_seed.columns if c not in ("Seed", "Methode")]
+        summary = per_seed.groupby("Methode", sort=False)[value_columns].agg(["mean", "std"])
+        summary.columns = [f"{column}_{'Mittelwert' if s == 'mean' else 'Std'}" for column, s in summary.columns]
+        summary.insert(0, "Anzahl_Seeds", per_seed.groupby("Methode", sort=False).Seed.nunique())
+        summary.to_csv(config.RESULTS_DIR / "cnn_robustheit.csv", float_format="%.4f")
+    print("\n=== CNN über Seeds (Fehler) ===")
+    print(summary[["Anzahl_Seeds", "Fehler_Mittelwert", "Fehler_Std"]].to_string(float_format="%.1f"))
+
+
+def main():
+    """LOSO für beide Kanalvarianten, Float- und int8-Auswertung, Ausgabe aller Ergebnisse."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--folds", type=int, default=None,
+                        help="nur die ersten N Folds (Testlauf, schreibt keine predictions_CNN_*.csv)")
+    parser.add_argument("--seeds", type=int, nargs="+", default=None,
+                        help="nur Robustheit: LOSO (float) für diese Seeds, z. B. --seeds 42 43 44 45 46")
+    args = parser.parse_args()
+
+    tf.config.experimental.enable_op_determinism()   # gleiche Ergebnisse bei jedem Lauf
+    meta, signals = load_dataset()
+    subject_of_rec = meta.subject.to_numpy()
+
+    if args.seeds:
+        run_seeds(meta, signals, args.seeds)
+        write_run_info("05_cnn.py --seeds", dict(optionen=vars(args), tensorflow=tf.__version__))
+        return
+
+    subjects = np.unique(subject_of_rec)
+    if args.folds:
+        subjects = subjects[:args.folds]
+    loso = run_loso(meta, signals, config.RANDOM_STATE, subjects)
+    windows, history_rows, model_sizes = loso["windows"], loso["history_rows"], loso["model_sizes"]
+    prefix = "cnn_testlauf" if args.folds else "cnn"
+    pd.DataFrame(history_rows).drop(columns="Seed").to_csv(config.RESULTS_DIR / f"{prefix}_verlauf.csv",
+                                                           index=False)
+
+    # Aufnahme-Vorhersagen. Bei einem Testlauf nur die getesteten Aufnahmen auswerten.
+    is_tested_rec = np.isin(subject_of_rec, subjects)
+    summary = {}
+    activity_tables = []
+    for method_name, (alarm, score, metric_values) in recording_results(
+            meta, windows, loso["probabilities"], is_tested_rec).items():
         print_metrics(method_name, metric_values)
         summary[method_name] = metric_values
         if args.folds:
@@ -318,7 +447,6 @@ def main():
         activity_table.insert(0, "Methode", method_name)
         activity_tables.append(activity_table)
 
-    prefix = "cnn_testlauf" if args.folds else "cnn"
     summary_table = pd.DataFrame(summary).T
     summary_table["tflite_int8_Byte"] = [model_sizes[m.replace("CNN_", "").replace("_int8", "")]
                                          for m in summary_table.index]
@@ -328,6 +456,7 @@ def main():
                                           index=False, float_format="%.3f")
 
     if not args.folds:
+        save_window_probabilities(windows, loso["probabilities"], config.RANDOM_STATE)
         write_architecture_and_final_models(windows, history_rows)
     write_run_info("05_cnn.py", dict(optionen=vars(args), tensorflow=tf.__version__))
     print(f"Ergebnisse in {config.RESULTS_DIR}")

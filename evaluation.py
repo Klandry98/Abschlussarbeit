@@ -35,6 +35,16 @@ from sisfall_loader import ACTIVITIES
 # z-Wert für ein zweiseitiges 95-%-Intervall (Quantil der Normalverteilung bei 97,5 %).
 Z_95 = 1.959963984540054
 
+# Von den Skripten erzeugte Dateien. Sie zählen in write_run_info NICHT als
+# "ungespeicherte Änderung", weil jeder Lauf sie neu schreibt.
+GENERATED_PATHS = [
+    "results",
+    "firmware/referenz_python.csv", "firmware/testfenster_info.csv", "firmware/testaufnahmen_info.csv",
+    "firmware/sturz_benchmark/sturz_config.h", "firmware/sturz_benchmark/testdaten.h",
+    "firmware/sturz_benchmark/rf_acc_model.h", "firmware/sturz_benchmark/rf_acc_gyro_model.h",
+    "firmware/build_logs", "firmware/serial_alle.txt",
+]
+
 
 def metrics(y_true, y_pred):
     """
@@ -244,18 +254,25 @@ def write_run_info(script_name, extra=None):
         except metadata.PackageNotFoundError:
             pass   # Paket nicht installiert -> nicht eintragen
 
+    # Geprüft wird nur der CODE. Die Ergebnisdateien schreibt das Skript selbst kurz vorher;
+    # würden sie mitzählen, stünde hier immer "ungespeicherte Änderungen" (PDFs enthalten
+    # z. B. das Erstelldatum und ändern sich bei jedem Lauf).
     try:
         commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=config.PROJECT_DIR,
                                 capture_output=True, text=True, check=True).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain"], cwd=config.PROJECT_DIR,
-                               capture_output=True, text=True, check=True).stdout.strip() != ""
+        status = subprocess.run(["git", "status", "--porcelain", "--", "."]
+                                + [f":(exclude){p}" for p in GENERATED_PATHS],
+                                cwd=config.PROJECT_DIR, capture_output=True, text=True, check=True).stdout
+        changed = [line[3:] for line in status.splitlines() if line.strip()]
+        dirty = bool(changed)
     except (OSError, subprocess.CalledProcessError):
-        commit, dirty = None, None
+        commit, dirty, changed = None, None, None
 
     all_runs[script_name] = dict(
         datum=datetime.now().isoformat(timespec="seconds"),
         git_commit=commit,
         git_ungespeicherte_aenderungen=dirty,
+        git_geaenderte_dateien=changed,
         pakete=versions,
         konfiguration=settings,
         **(extra or {}),

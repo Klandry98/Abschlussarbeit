@@ -21,8 +21,9 @@ Referenz: Lauf vom 16.11.2026, gesichert in `results_v1_2026-11-16/`.
 * Alle `predictions_*.csv` enthalten jetzt die Spalte `recording_id`.
 * Folge für die Kennzahlen: **keine Änderung** (siehe Tabelle unten). Die 5 Aufnahmen werden von
   allen Methoden richtig als ADL erkannt, und die gewählten Schwellen sind dieselben.
-* Nebenbefund: In der alten `datensatz_uebersicht.csv` stand bei jeder Aktivität 0 für die Älteren.
-  Ursache war eine Verwechslung der Schreibweise ("älter"/"aelter"), die bereits vorher behoben wurde.
+* Folge für `datensatz_uebersicht.csv`: Nur die Zeile D17 ändert sich (jung/älter 109/80 → **114/75**,
+  gesamt 189). Alle anderen Zeilen sind gleich wie in der Referenz; dort stehen bei den Älteren
+  bereits die richtigen Anzahlen.
 
 ### 1.2 Zerlegung Modell gegen Sensor
 
@@ -138,7 +139,8 @@ Laufzeit ca. 33 Minuten (38 Folds, 8 CPU-Kerne). Zwei vollständige Läufe ergab
 ### 2.3 Export und Firmware (neu, `06_export.py`, `firmware/`)
 
 * RF mit emlearn (inline, float, Blätter mit 8-bit-Anteilen wie predict_proba): 50 Bäume,
-  8720 bzw. 8594 Knoten, Tiefe 10, Header 856 bzw. 840 KB Quelltext.
+  8720 bzw. 8594 Knoten, Tiefe 10. Header 856 bzw. 840 KB **Quelltext**; übersetzt ca. 101 bzw.
+  100 KiB Flash (siehe Phase 4, `ff3_modellgroessen.csv`).
 * Merkmale in C (float), SW, SWD und Vorfilter in Festkomma (quadrierte Schwellen, cos² als Q12).
 * Holdout SA01: Das Modell ohne SA01 ist identisch mit dem LOSO-Modell des Folds SA01 (score-Abweichung 0,0000).
 * C-Code auf dem PC (gcc) gegen Python: **100 % Übereinstimmung** bei allen 8 Methoden
@@ -193,7 +195,7 @@ oder an den Probanden liegt, lässt sich mit diesen Daten nicht trennen.
 * Altersgruppen: Stürze der Älteren nur von SE06 (75 Aufnahmen); D06, D13, D18, D19 bei den Älteren
   nur von SE06. Sensitivität bei den Älteren deshalb nicht verallgemeinerbar (z. B. RF_acc 0,933, SWD_acc 0,880).
 * Optional umgesetzt: Gerätegruppen A, B, C (`vergleich_geraetegruppen.csv`).
-* Optional nicht umgesetzt: Fehlalarme pro Stunde (Online-Simulation).
+* Fehlalarme pro Stunde: zunächst je Aufnahme in 04 (Untergrenze), auf Ereignisebene in Phase 4.
 
 ## Phase 3: Abschluss
 

@@ -15,9 +15,10 @@ Schwellenwertverfahren und ML im Vergleich in Grenzfällen".
 | `01_datensatz_check.py` | Schritt 1: Daten einlesen und prüfen (auch doppelte Dateinamen, Ordner gegen Dateiname) |
 | `02_schwellenwert.py` | Schritt 2: statische Schwelle SW und mehrstufige Schwelle SWD, Fehlerprofil (FF1) |
 | `03_random_forest.py` | Schritt 3: Random Forest und Hybrid, Vorfilter-Variation, 5 Seeds |
-| `05_cnn.py` | Schritt 5: 1D-CNN (TensorFlow), auch int8-quantisiert |
-| `04_vergleich.py` | Schritt 4: Vergleich aller Methoden, Statistik, Zerlegung, Grenzfälle (FF1, FF2) |
-| `06_export.py` | Schritt 6: Export nach C, PC-Prüfung, Auswertung der Board-Messungen (FF3) |
+| `05_cnn.py` | Schritt 5: 1D-CNN (TensorFlow), auch int8-quantisiert; `--seeds` für die Robustheit |
+| `04_vergleich.py` | Schritt 4: Vergleich aller Methoden, Statistik, Bootstrap-Intervalle, Zerlegung, Grenzfälle (FF1, FF2) |
+| `06_export.py` | Schritt 6: Export nach C, PC-Prüfung, übersetzte Modellgröße, Auswertung der Board-Messungen (FF3) |
+| `07_ereignisse.py` | Schritt 7 (Zusatz): Alarmzeitpunkt und Fehlalarme pro Stunde auf Ereignisebene |
 | `firmware/` | Arduino-Sketch und C-Code, siehe `firmware/README.md` |
 
 Die Module ohne Nummer werden nicht direkt gestartet, sie werden von den Skripten benutzt.
@@ -67,8 +68,10 @@ python 01_datensatz_check.py
 python 02_schwellenwert.py
 python 03_random_forest.py --holdout SA01
 python 05_cnn.py
+python 05_cnn.py --seeds 43 44 45 46
 python 04_vergleich.py
 python 06_export.py
+python 07_ereignisse.py
 ```
 
 1. **01** liest beim ersten Mal alle ca. 4500 Dateien (einige Minuten) und legt einen Cache an.
@@ -81,11 +84,20 @@ python 06_export.py
    Robustheit (ca. 10 Minuten, mit `--ohne-robustheit` ca. 2 Minuten). `--holdout SA01` erzeugt
    zusätzlich Modelle ohne SA01 für den Board-Test.
 4. **05** trainiert das 1D-CNN (LOSO, ca. 35 Minuten auf 8 Kernen). `--folds 2` für einen schnellen Test.
+   `--seeds 43 44 45 46` wiederholt LOSO (nur float) mit den weiteren Seeds wie beim RF
+   (ca. 35 Minuten je Seed); Seed 42 wird aus dem Hauptlauf übernommen, zusammen also 5 Seeds.
+   Die Hauptergebnisse ändern sich dabei nicht.
 5. **04** führt alles zusammen und prüft hart, dass alle Methoden dieselben 4505 Aufnahmen haben.
-   `vergleich_heatmap`, `vergleich_zerlegung.txt`, `vergleich_wilcoxon.csv` und
-   `grenzfall_auswertung.csv` sind die zentralen Ergebnisse für FF1 und FF2.
+   `vergleich_heatmap`, `vergleich_zerlegung.txt`, `vergleich_wilcoxon.csv`, `vergleich_bootstrap.csv`,
+   `vergleich_robustheit_alle.csv` und `grenzfall_auswertung.csv` sind die zentralen Ergebnisse für FF1 und FF2.
 6. **06** exportiert alles nach C, prüft den C-Code auf dem PC gegen Python und bereitet die
-   Board-Messungen vor. Die Board-Schritte stehen in `firmware/README.md`.
+   Board-Messungen vor. Die Board-Schritte stehen in `firmware/README.md` (in einem Durchgang:
+   `./firmware/board_messung.sh`).
+7. **07** spielt die Fensterentscheidungen zeitlich nach: Zeit vom Aufprall bis zum Alarm und
+   Fehlalarm-Ereignisse pro Stunde ADL (ca. 3 Minuten, braucht `cache/cnn_fenster_seed42.npz` aus 05 für das CNN).
+
+Zum Schluss den Stand mit Git sichern. `run_info.json` vermerkt je Skript den Commit und ob der
+**Code** beim Lauf ungespeicherte Änderungen hatte (Ergebnisdateien zählen nicht mit).
 
 ## Hinweis zu den Modellen in `models/`
 
@@ -133,11 +145,14 @@ Die Aufbereitung in diesem Projekt ("Datenerstellung"):
 * **FF1**: `sw_fehler_pro_aktivitaet.csv` und `.pdf`: Fehlerrate je Aktivität, getrennt nach FP (ADL)
   und FN (Sturz), zusätzlich nach jung/älter; `beispiele_signale`, `f14_diagnose`.
 * **FF2**: `vergleich_aktivitaeten.csv`, `vergleich_heatmap(_ml)`, `vergleich_mcnemar.csv` und
-  `vergleich_wilcoxon.csv` (Holm-korrigiert), `vergleich_zerlegung.txt`, `grenzfall_*.csv`.
+  `vergleich_wilcoxon.csv` (Holm-korrigiert), `vergleich_bootstrap.csv` (Größe der Unterschiede
+  mit 95-%-Intervall), `vergleich_robustheit_alle.csv` (RF, Hybrid, CNN über 5 Seeds),
+  `vergleich_zerlegung.txt`, `grenzfall_*.csv`, `ereignis_*.csv` (Alarmzeitpunkt, Fehlalarme pro Stunde).
   Das 2x2-Design {Schwellenwert, RF} x {nur Acc, Acc+Gyro} zeigt die vier Einzeleffekte von
   Modell und Gyroskop. SWD ist die faire, stärkere Schwellenwert-Baseline.
 * **FF3**: `ff3_messungen.csv` (Flash, RAM, Latenz, Übereinstimmung Board gegen Python),
-  `ff3_modellgroessen.csv`, `hybrid_vorfilter.csv` (Anteil der RF-Aufrufe im Hybrid).
+  `ff3_modellgroessen.csv` (übersetzte Größe, nicht Quelltext), `hybrid_vorfilter.csv`
+  (Anteil der RF-Aufrufe im Hybrid).
 
 ## Offene Entscheidungen (mit der Betreuerin klären)
 

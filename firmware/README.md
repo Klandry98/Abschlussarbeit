@@ -19,8 +19,20 @@ nRF52840 (Cortex-M4F, 64 MHz) und dieselbe FQBN `arduino:mbed_nano:nano33ble`.
 | `sturz_benchmark/testdaten.h` | Testfenster und Testaufnahmen (int16) | `06_export.py` |
 | `host_test/host_test.c` | derselbe Code auf dem PC, Vergleich mit Python | von Hand |
 | `referenz_python.csv`, `testfenster_info.csv`, `testaufnahmen_info.csv` | Python-Referenz und Zuordnung | `06_export.py` |
+| `build_all.sh` | ein Build je Methode, Speicherausgabe nach `build_logs/` | von Hand |
+| `serial_mitschnitt.py` | serielle Ausgabe bis `ENDE` in eine Datei schreiben (pyserial) | von Hand |
+| `board_messung.sh` | alle Board-Schritte in einem Durchgang | von Hand |
 
 ## Ablauf
+
+Kurzform, Board per USB angeschlossen (nach Schritt 1 und 2 unten):
+
+```bash
+./firmware/board_messung.sh            # oder mit Port: ./firmware/board_messung.sh /dev/ttyACM0
+```
+
+Das Skript übersetzt alle Builds, wertet Flash und RAM aus, lädt den Build `alle` hoch, schneidet
+die Ausgabe bis `ENDE` mit und vergleicht sie mit Python. Einzelschritte:
 
 ```bash
 # 1. Modelle ohne SA01 und Header erzeugen (prüft den C-Code automatisch auf dem PC)
@@ -39,8 +51,7 @@ python 06_export.py --speicher-logs firmware/build_logs
 arduino-cli board list                      # Port herausfinden, z. B. /dev/ttyACM0
 arduino-cli upload -p /dev/ttyACM0 --fqbn arduino:mbed_nano:nano33ble \
     --input-dir firmware/build_out/alle
-arduino-cli monitor -p /dev/ttyACM0 -c baudrate=115200 | tee firmware/serial_alle.txt
-#    warten, bis "ENDE" erscheint, dann mit Strg+C beenden
+python firmware/serial_mitschnitt.py /dev/ttyACM0 firmware/serial_alle.txt   # endet bei "ENDE"
 python 06_export.py --serial-log firmware/serial_alle.txt
 ```
 
@@ -54,7 +65,12 @@ Arduino-IDE geht es auch: `#define BUILD_METHODE` und `#define BUILD_GYRO` oben 
   (Merkmale, Modell, gesamt; bei SWD je Messwert), Übereinstimmung Board gegen Python in %.
 * `results/ff3_gleichheit_host.csv`: C-Code auf dem PC gegen Python.
 * `results/ff3_gleichheit_board.csv`: Board gegen Python.
-* `results/ff3_modellgroessen.csv`: Bäume, Knoten, Tiefe, Headergröße, Größe des CNN int8 (nur Vergleich).
+* `results/ff3_modellgroessen.csv`: Bäume, Knoten, Tiefe und die **übersetzte** Größe
+  (`Flash_Byte`, `RAM_statisch_Byte`); `Quelltext_Byte` ist nur zur Information. Die Spalte
+  `Compiler` sagt, womit gemessen wurde: `arm-none-eabi-gcc` aus dem Arduino-Kern (maßgeblich,
+  sobald `arduino:mbed_nano` installiert ist; `--speicher-logs` rechnet die Tabelle dann neu) oder
+  `gcc` des PCs (nur Näherung). Beim CNN int8 ist es die Größe der .tflite-Datei, ohne die
+  Laufzeitbibliothek TensorFlow Lite Micro und ohne Tensor-Arena.
 
 ## Hinweise
 
