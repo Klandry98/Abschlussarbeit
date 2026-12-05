@@ -113,18 +113,18 @@ def read_sisfall_file(path):
     Fehler:
         ValueError, wenn die Datei weniger als 6 Spalten hat.
     """
-    # "with open(...) as file:" öffnet die Datei und schließt sie am Ende des
+    # "with open(...) as file:" öffne ich die Datei und schließe ich sie am Ende des
     # eingerückten Blocks automatisch wieder, auch wenn ein Fehler passiert.
     # errors="ignore" überspringt kaputte Zeichen, statt abzubrechen.
     with open(path, "r", encoding="utf-8", errors="ignore") as file:
-        # Jede Zeile endet in SisFall mit ";". Das entfernen wir, damit
+        # ich entferne nach jeden zeilen das ";".damit
         # pandas die Zeilen als normale Komma-getrennte Werte lesen kann.
         text = file.read().replace(";", "")
 
-    # io.StringIO macht aus dem Text ein "dateiähnliches" Objekt, das read_csv lesen kann.
+    # io.StringIO ich mache aus dem Text ein "datei" Objekt getrennt mit "," ein read_csv Tabelle.
     table = pd.read_csv(io.StringIO(text), header=None, skipinitialspace=True)
 
-    # Leere Spalten und unvollständige Zeilen entfernen, dann in ein Zahlen-Array umwandeln.
+    # ich entferne leere Spalte und unvollständigen Zeilen, dann in ein Zahlen-Array umwandeln.
     raw = table.dropna(axis=1, how="all").dropna(axis=0).to_numpy(dtype=float)
     if raw.ndim != 2 or raw.shape[1] < 6:
         raise ValueError(f"Unerwartetes Format ({raw.shape})")
@@ -182,13 +182,10 @@ def find_files(root):
 def build_dataset(root=None):
     """
     Liest alle SisFall-Dateien ein und bereitet sie auf (Filter + Heruntertasten).
-
     Parameter:
         root: Ordner des Datensatzes. None (Standard) = config.SISFALL_DIR.
-
     Rückgabe:
         (meta, signals) - siehe Beschreibung oben im Dateikopf.
-
     Beendet das Programm mit einer Meldung, wenn der Ordner fehlt oder leer ist.
     """
     # "root or config.SISFALL_DIR": ist root None (leer), wird der Wert aus config genommen.
