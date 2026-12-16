@@ -635,14 +635,10 @@
     }
   },
   "03_random_forest.py": {
-    "datum": "2026-12-16T11:25:00",
-    "git_commit": "934ad5dde8a01a07dbd69d76b0d4b5dcd4f4e778",
-    "git_ungespeicherte_aenderungen": true,
-    "git_geaenderte_dateien": [
-      "01_datensatz_check.py",
-      "06_export.py",
-      "firmware/sturz_benchmark/sturz_benchmark.ino"
-    ],
+    "datum": "2026-12-16T12:15:24",
+    "git_commit": "5ade19b2383c4ecf7ebd084a72f124b4de28a28f",
+    "git_ungespeicherte_aenderungen": false,
+    "git_geaenderte_dateien": [],
     "pakete": {
       "numpy": "2.5.5",
       "scipy": "1.18.1",
