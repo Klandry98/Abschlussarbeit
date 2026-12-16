@@ -1,0 +1,9 @@
+Methode,Einheit,n,gleich,Uebereinstimmung_Prozent,p_max_Abweichung
+SW_acc,Fenster,308,308,100.0000,0.0000
+SW_acc_gyro,Fenster,308,308,100.0000,0.0000
+RF_acc,Fenster,308,308,100.0000,0.0010
+HYB_acc,Fenster,308,308,100.0000,0.0010
+RF_acc_gyro,Fenster,308,308,100.0000,0.0013
+HYB_acc_gyro,Fenster,308,308,100.0000,0.0013
+SWD_acc,Aufnahme,11,11,100.0000,0.0000
+SWD_acc_gyro,Aufnahme,11,11,100.0000,0.0000

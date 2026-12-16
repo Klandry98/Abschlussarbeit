@@ -1,0 +1,10 @@
+Build,Flash_Byte,RAM_Byte,Flash_Differenz,RAM_Differenz
+leer,602360,44552,0,0
+sw_acc,604016,44552,1656,0
+sw_acc_gyro,604080,44552,1720,0
+swd_acc,604440,44552,2080,0
+swd_acc_gyro,604504,44552,2144,0
+rf_acc,701920,44552,99560,0
+rf_acc_gyro,701864,44552,99504,0
+hyb_acc,701984,44552,99624,0
+hyb_acc_gyro,701992,44552,99632,0

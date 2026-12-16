@@ -508,8 +508,9 @@ def evaluate_memory_logs(directory):
     Liest die Ausgaben von arduino-cli compile (eine Datei je Build, Name wie in BUILDS)
     und trägt Flash und RAM als Differenz zum leeren Build ein.
     """
-    pattern_flash = re.compile(r"Sketch uses (\d+) bytes")
-    pattern_ram = re.compile(r"Global variables use (\d+) bytes")
+    # Englische und deutsche Ausgabe von arduino-cli
+    pattern_flash = re.compile(r"(?:Sketch uses|Der Sketch verwendet) (\d+) [Bb]ytes")
+    pattern_ram = re.compile(r"(?:Global variables use|Globale Variablen verwenden) (\d+) [Bb]ytes")
     sizes = {}
     for name in BUILDS:
         path = directory / f"{name}.txt"

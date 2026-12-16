@@ -635,17 +635,21 @@
     }
   },
   "03_random_forest.py": {
-    "datum": "2026-12-05T20:33:47",
-    "git_commit": "fc11013c73676f75929e06150cab117892d223e4",
-    "git_ungespeicherte_aenderungen": false,
-    "git_geaenderte_dateien": [],
+    "datum": "2026-12-16T11:25:00",
+    "git_commit": "934ad5dde8a01a07dbd69d76b0d4b5dcd4f4e778",
+    "git_ungespeicherte_aenderungen": true,
+    "git_geaenderte_dateien": [
+      "01_datensatz_check.py",
+      "06_export.py",
+      "firmware/sturz_benchmark/sturz_benchmark.ino"
+    ],
     "pakete": {
-      "numpy": "2.5.4",
+      "numpy": "2.5.5",
       "scipy": "1.18.1",
-      "pandas": "3.0.6",
+      "pandas": "3.1.2",
       "scikit-learn": "1.9.1",
       "matplotlib": "3.11.2",
-      "tensorflow-cpu": "2.22.0rc1",
+      "tensorflow-cpu": "2.22.0",
       "emlearn": "0.23.2"
     },
     "konfiguration": {
@@ -704,7 +708,7 @@
       "ALARM_SPERRZEIT_S": 10.0,
       "ALPHA": 0.05,
       "BOOTSTRAP_N": 10000,
-      "CACHE_DIR": "/home/landry/PycharmProjects/Abschlussarbeit/cache",
+      "CACHE_DIR": "C:\\Users\\tedjo\\PycharmProjects\\Abschlussarbeit\\pythonProject\\Abschluss_ML\\cache",
       "CORE_METHODS": [
         "SW_acc",
         "SW_acc_gyro",
@@ -827,10 +831,10 @@
         "CNN_acc_int8": "1D-CNN int8 (Acc)",
         "CNN_acc_gyro_int8": "1D-CNN int8 (Acc+Gyro)"
       },
-      "MODELS_DIR": "/home/landry/PycharmProjects/Abschlussarbeit/models",
-      "PROJECT_DIR": "/home/landry/PycharmProjects/Abschlussarbeit",
+      "MODELS_DIR": "C:\\Users\\tedjo\\PycharmProjects\\Abschlussarbeit\\pythonProject\\Abschluss_ML\\models",
+      "PROJECT_DIR": "C:\\Users\\tedjo\\PycharmProjects\\Abschlussarbeit\\pythonProject\\Abschluss_ML",
       "RANDOM_STATE": 42,
-      "RESULTS_DIR": "/home/landry/PycharmProjects/Abschlussarbeit/results",
+      "RESULTS_DIR": "C:\\Users\\tedjo\\PycharmProjects\\Abschlussarbeit\\pythonProject\\Abschluss_ML\\results",
       "RF_PARAMS": {
         "n_estimators": 50,
         "max_depth": 10,
@@ -845,7 +849,7 @@
         45,
         46
       ],
-      "SISFALL_DIR": "/home/landry/PycharmProjects/Abschlussarbeit/SisFall_dataset",
+      "SISFALL_DIR": "C:\\Users\\tedjo\\PycharmProjects\\Abschlussarbeit\\pythonProject\\Abschluss_ML\\SisFall_dataset",
       "STEP_S": 0.5,
       "SWD_ACC_THRESHOLDS_G": [
         1.2,
@@ -951,7 +955,7 @@
     },
     "optionen": {
       "holdout": "SA01",
-      "nur_modelle": false,
+      "nur_modelle": true,
       "ohne_robustheit": false
     }
   },

@@ -196,13 +196,15 @@ void setup()
     Serial.print(",Proband=");
     Serial.println(STURZ_TEST_PROBAND);
 
-#if BUILD_METHODE == 0
-    /* Leerer Build: Testdaten einmal lesen, damit sie im Flash bleiben. */
-    int32_t summe = 0;
-    for (int i = 0; i < STURZ_N_TESTFENSTER; i++) summe += sturz_testfenster[i][0][0];
-    for (int i = 0; i < STURZ_N_TESTAUFNAHMEN; i++) summe += sturz_aufnahme_daten[sturz_aufnahme_start[i]][0];
-    senke = summe;
-#endif
+    /* In JEDEM Build alle Testdaten einmal lesen, damit Testfenster UND Testaufnahmen im Flash
+     * bleiben. Sonst entfernt der Linker in SW/RF die Aufnahmen und in SWD die Fenster, und die
+     * Differenz zum leeren Build wird negativ (Messung vom 16.12.2026). */
+    {
+        int32_t summe = 0;
+        for (int i = 0; i < STURZ_N_TESTFENSTER; i++) summe += sturz_testfenster[i][0][0];
+        for (int i = 0; i < STURZ_N_TESTAUFNAHMEN; i++) summe += sturz_aufnahme_daten[sturz_aufnahme_start[i]][0];
+        senke = summe;
+    }
 #if (BUILD_METHODE == 1 || BUILD_METHODE == 9) && STURZ_MIT_ACC
     teste_sw("SW_acc", STURZ_SW_ACC_T2, 0u);
 #endif
