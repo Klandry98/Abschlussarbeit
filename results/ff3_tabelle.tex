@@ -1,0 +1,33 @@
+% Tabelle zu Forschungsfrage 3 (Quelle: results/ff3_messungen.csv, firmware/serial_alle.txt)
+% Benötigt im Präambel: \usepackage{booktabs}
+\begin{table}[htbp]
+  \centering
+  \caption{Ressourcenbedarf und Latenz der Sturzerkennungsmethoden auf dem Arduino Nano 33 BLE Sense Rev2 (nRF52840, 64\,MHz). Flash als Differenz zum leeren Build; Latenz als Mittelwert über 1232 Messungen (308 Testfenster) bzw.\ je Messwert bei SWD.}
+  \label{tab:ff3_ressourcen_latenz}
+  \small
+  \begin{tabular}{llrrrrrr}
+    \toprule
+    & & \multicolumn{1}{c}{Flash} & \multicolumn{4}{c}{Latenz [$\mu$s]} & \multicolumn{1}{c}{Überein-} \\
+    \cmidrule(lr){4-7}
+    Methode & Sensoren & [Byte] & Merkmale & Modell & gesamt & max. & stimmung \\
+    \midrule
+    SW              & Acc       & 1\,656  & 56,35  & 9,50   & 65,85  & 138   & 100\,\% \\
+    SW              & Acc+Gyro  & 1\,720  & 56,03  & 9,52   & 65,55  & 138   & 100\,\% \\
+    SWD\textsuperscript{a} & Acc      & 2\,080  & --     & --     & 0,18   & 1     & 100\,\% \\
+    SWD\textsuperscript{a} & Acc+Gyro & 2\,144  & --     & --     & 0,18   & 2     & 100\,\% \\
+    RF              & Acc       & 99\,560 & 421,57 & 138,45 & 560,02 & 638   & 100\,\% \\
+    RF              & Acc+Gyro  & 99\,504 & 769,22 & 144,89 & 914,11 & 976   & 100\,\% \\
+    HYB\textsuperscript{b} & Acc      & 99\,624 & 229,49 & 72,20  & 301,69 & 665   & 100\,\% \\
+    HYB\textsuperscript{b} & Acc+Gyro & 99\,632 & 375,38 & 74,23  & 449,61 & 1\,036 & 100\,\% \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5ex}
+  \begin{minipage}{0.95\linewidth}
+    \footnotesize
+    RAM: Die statische RAM-Belegung ist in allen Builds identisch (44\,552 Byte, Differenz 0 Byte), da Modelle und Schwellen als Konstanten im Flash liegen. Hinzu kommt Stack für die Merkmalsberechnung (ca.\ 1\,KB), den arduino-cli nicht ausweist.
+    Übereinstimmung: Anteil identischer Entscheidungen Board gegen Python (308 Testfenster bzw.\ 11 Aufnahmen, Proband SA01).\\
+    \textsuperscript{a} Latenz je Messwert im Aufnahmepuffer; eine vollständige Aufnahme benötigt im Mittel 658\,$\mu$s (Acc) bzw.\ 693\,$\mu$s (Acc+Gyro).\\
+    \textsuperscript{b} RF wird nur ausgewertet, wenn die Schwelle anspricht (41,9\,\% der Fenster); daher die große Spanne zwischen Mittelwert und Maximum.
+  \end{minipage}
+\end{table}
