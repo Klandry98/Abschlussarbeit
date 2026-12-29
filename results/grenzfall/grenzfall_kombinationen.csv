@@ -1,0 +1,21 @@
+Regel,FP,FN,Fehler
+RF_acc UND CNN_acc_gyro,15,7,22
+RF UND CNN (acc_gyro),12,13,25
+Mehrheit SWD/RF/CNN (acc_gyro),20,9,29
+RF UND CNN (acc),21,11,32
+SWD UND CNN (acc),6,27,33
+SWD_acc UND CNN_acc_gyro,9,24,33
+Mehrheit SWD_acc/RF_acc/CNN_acc_gyro,27,6,33
+SWD UND RF (acc),11,23,34
+SWD UND CNN (acc_gyro),9,25,34
+SWD UND RF (acc_gyro),9,27,36
+Mehrheit SWD/RF/CNN (acc),30,7,37
+einzeln RF_acc,43,6,49
+einzeln RF_acc_gyro,40,12,52
+einzeln CNN_acc_gyro,64,1,65
+einzeln SWD_acc,44,23,67
+einzeln CNN_acc,70,5,75
+SWD ODER RF (acc),76,6,82
+SWD ODER RF (acc_gyro),75,9,84
+RF ODER CNN (acc),92,0,92
+RF ODER CNN (acc_gyro),92,0,92

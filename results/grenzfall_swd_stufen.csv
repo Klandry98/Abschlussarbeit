@@ -1,0 +1,136 @@
+recording_id,methode,alarm,stufe,aufprall_g,lage_grad,drehrate_dps,subject,activity,is_fall
+SA01/D03_SA01_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.287,54.955,120.491,SA01,D03,0
+SA01/F02_SA01_R05.txt,SWD_acc,0,Lageänderung zu klein (< T_tilt),1.568,38.343,149.084,SA01,F02,1
+SA02/D04_SA02_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.281,70.387,182.442,SA02,D04,0
+SA03/D04_SA03_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.972,83.089,116.985,SA03,D04,0
+SA03/F07_SA03_R05.txt,SWD_acc,0,Aufprall zu schwach (max |a| < T_a),1.674,92.068,277.591,SA03,F07,1
+SA04/D03_SA04_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.402,120.290,118.181,SA04,D03,0
+SA05/D03_SA05_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.571,56.568,122.560,SA05,D03,0
+SA05/F13_SA05_R04.txt,SWD_acc,0,Aufprall zu schwach (max |a| < T_a),1.498,73.211,209.530,SA05,F13,1
+SA07/D04_SA07_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,3.865,103.681,208.009,SA07,D04,0
+SA08/D13_SA08_R05.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.760,96.154,161.647,SA08,D13,0
+SA08/D14_SA08_R02.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.736,85.100,193.996,SA08,D14,0
+SA08/D14_SA08_R03.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.781,85.745,279.520,SA08,D14,0
+SA09/F13_SA09_R02.txt,SWD_acc,0,Aufprall zu schwach (max |a| < T_a),1.609,85.793,227.851,SA09,F13,1
+SA10/D04_SA10_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.710,50.323,116.708,SA10,D04,0
+SA11/D03_SA11_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.829,49.390,130.473,SA11,D03,0
+SA11/D14_SA11_R05.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.777,98.630,156.547,SA11,D14,0
+SA12/D04_SA12_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.208,47.461,154.128,SA12,D04,0
+SA12/F11_SA12_R03.txt,SWD_acc,0,Lageänderung zu klein (< T_tilt),1.925,23.272,378.156,SA12,F11,1
+SA13/D03_SA13_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.424,86.504,115.160,SA13,D03,0
+SA13/D04_SA13_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.827,102.453,207.355,SA13,D04,0
+SA14/D03_SA14_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.931,66.936,112.680,SA14,D03,0
+SA14/F11_SA14_R03.txt,SWD_acc,0,Lageänderung zu klein (< T_tilt),3.082,31.784,356.377,SA14,F11,1
+SA15/D03_SA15_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.098,68.293,128.912,SA15,D03,0
+SA16/D04_SA16_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.608,71.420,148.618,SA16,D04,0
+SA17/D04_SA17_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.849,51.456,108.308,SA17,D04,0
+SA17/D11_SA17_R03.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.113,43.960,121.558,SA17,D11,0
+SA17/D11_SA17_R04.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.353,47.778,122.565,SA17,D11,0
+SA17/D11_SA17_R05.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.207,48.992,155.498,SA17,D11,0
+SA17/F08_SA17_R01.txt,SWD_acc,0,Lageänderung zu klein (< T_tilt),1.417,33.936,290.272,SA17,F08,1
+SA17/F08_SA17_R02.txt,SWD_acc,0,Lageänderung zu klein (< T_tilt),1.225,78.821,128.046,SA17,F08,1
+SA17/F08_SA17_R04.txt,SWD_acc,0,Lageänderung zu klein (< T_tilt),1.278,89.241,121.144,SA17,F08,1
+SA17/F08_SA17_R05.txt,SWD_acc,0,Lageänderung zu klein (< T_tilt),1.260,87.641,127.205,SA17,F08,1
+SA19/D10_SA19_R04.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.001,41.595,139.362,SA19,D10,0
+SA20/D04_SA20_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.685,72.572,122.796,SA20,D04,0
+SA21/F15_SA21_R04.txt,SWD_acc,0,Aufprall zu schwach (max |a| < T_a),1.693,84.230,294.706,SA21,F15,1
+SA23/D04_SA23_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.472,42.504,161.087,SA23,D04,0
+SA23/F03_SA23_R02.txt,SWD_acc,0,Aufprall zu schwach (max |a| < T_a),1.678,80.083,271.991,SA23,F03,1
+SA23/F08_SA23_R03.txt,SWD_acc,0,Aufprall zu schwach (max |a| < T_a),1.691,68.970,251.047,SA23,F08,1
+SA23/F13_SA23_R03.txt,SWD_acc,0,Aufprall zu schwach (max |a| < T_a),1.598,94.511,246.940,SA23,F13,1
+SE03/D10_SE03_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.821,46.526,128.299,SE03,D10,0
+SE06/F08_SE06_R05.txt,SWD_acc,0,Aufprall zu schwach (max |a| < T_a),1.673,70.134,215.156,SE06,F08,1
+SE06/F09_SE06_R03.txt,SWD_acc,0,Aufprall zu schwach (max |a| < T_a),1.666,101.881,210.601,SE06,F09,1
+SE06/F10_SE06_R01.txt,SWD_acc,0,Aufprall zu schwach (max |a| < T_a),1.646,41.870,140.633,SE06,F10,1
+SE06/F10_SE06_R03.txt,SWD_acc,0,Aufprall zu schwach (max |a| < T_a),1.537,43.002,161.498,SE06,F10,1
+SE06/F10_SE06_R04.txt,SWD_acc,0,Aufprall zu schwach (max |a| < T_a),1.627,60.053,164.282,SE06,F10,1
+SE06/F13_SE06_R01.txt,SWD_acc,0,Aufprall zu schwach (max |a| < T_a),1.511,46.955,121.597,SE06,F13,1
+SE06/F13_SE06_R02.txt,SWD_acc,0,Lageänderung zu klein (< T_tilt),1.843,34.990,130.361,SE06,F13,1
+SE06/F13_SE06_R04.txt,SWD_acc,0,Aufprall zu schwach (max |a| < T_a),1.472,35.031,94.512,SE06,F13,1
+SE06/F13_SE06_R05.txt,SWD_acc,0,Lageänderung zu klein (< T_tilt),2.060,37.144,155.645,SE06,F13,1
+SE07/D14_SE07_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.788,84.846,179.166,SE07,D14,0
+SE07/D14_SE07_R02.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.820,82.358,152.778,SE07,D14,0
+SE07/D14_SE07_R03.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.808,89.063,200.862,SE07,D14,0
+SE07/D14_SE07_R04.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.993,96.403,161.493,SE07,D14,0
+SE07/D14_SE07_R05.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.825,74.276,137.354,SE07,D14,0
+SE08/D08_SE08_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.778,55.068,193.967,SE08,D08,0
+SE08/D08_SE08_R05.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.870,52.873,325.947,SE08,D08,0
+SE08/D14_SE08_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.832,68.526,218.241,SE08,D14,0
+SE08/D14_SE08_R02.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.766,82.024,225.390,SE08,D14,0
+SE08/D14_SE08_R03.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.058,84.643,222.135,SE08,D14,0
+SE08/D14_SE08_R04.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.983,97.434,204.391,SE08,D14,0
+SE08/D14_SE08_R05.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.877,79.888,198.046,SE08,D14,0
+SE09/D03_SE09_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.453,61.625,66.970,SE09,D03,0
+SE09/D04_SE09_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.390,58.156,65.263,SE09,D04,0
+SE12/D03_SE12_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,2.040,65.462,94.142,SE12,D03,0
+SE12/D14_SE12_R05.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.751,83.040,188.689,SE12,D14,0
+SE14/D04_SE14_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,3.187,46.777,221.010,SE14,D04,0
+SE15/D03_SE15_R01.txt,SWD_acc,1,Alarm: Aufprall und Lageänderung erfüllt,1.869,41.951,81.410,SE15,D03,0
+SA01/D03_SA01_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.287,54.955,120.491,SA01,D03,0
+SA01/F02_SA01_R05.txt,SWD_acc_gyro,0,Lageänderung zu klein (< T_tilt),1.568,38.343,149.084,SA01,F02,1
+SA02/D04_SA02_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.281,70.387,182.442,SA02,D04,0
+SA03/D04_SA03_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.972,83.089,116.985,SA03,D04,0
+SA03/F07_SA03_R05.txt,SWD_acc_gyro,0,Aufprall zu schwach (max |a| < T_a),1.674,92.068,277.591,SA03,F07,1
+SA04/D03_SA04_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.402,120.290,118.181,SA04,D03,0
+SA05/D03_SA05_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.571,56.568,122.560,SA05,D03,0
+SA05/F13_SA05_R04.txt,SWD_acc_gyro,0,Aufprall zu schwach (max |a| < T_a),1.498,73.211,209.530,SA05,F13,1
+SA06/F10_SA06_R02.txt,SWD_acc_gyro,0,Drehrate zu klein (< T_w),3.893,49.175,61.948,SA06,F10,1
+SA07/D04_SA07_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,3.865,103.681,208.009,SA07,D04,0
+SA08/D13_SA08_R05.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.760,96.154,161.647,SA08,D13,0
+SA08/D14_SA08_R02.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.736,85.100,193.996,SA08,D14,0
+SA08/D14_SA08_R03.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.781,85.745,279.520,SA08,D14,0
+SA09/F13_SA09_R02.txt,SWD_acc_gyro,0,Aufprall zu schwach (max |a| < T_a),1.609,85.793,227.851,SA09,F13,1
+SA10/D04_SA10_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.710,50.323,116.708,SA10,D04,0
+SA11/D03_SA11_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.829,49.390,130.473,SA11,D03,0
+SA11/D14_SA11_R05.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.777,98.630,156.547,SA11,D14,0
+SA12/D04_SA12_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.208,47.461,154.128,SA12,D04,0
+SA12/F11_SA12_R03.txt,SWD_acc_gyro,0,Lageänderung zu klein (< T_tilt),1.925,23.272,378.156,SA12,F11,1
+SA13/D03_SA13_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.424,86.504,115.160,SA13,D03,0
+SA13/D04_SA13_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.827,102.453,207.355,SA13,D04,0
+SA14/D03_SA14_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.931,66.936,112.680,SA14,D03,0
+SA14/F11_SA14_R03.txt,SWD_acc_gyro,0,Lageänderung zu klein (< T_tilt),3.082,31.784,356.377,SA14,F11,1
+SA15/D03_SA15_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.098,68.293,128.912,SA15,D03,0
+SA16/D04_SA16_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.608,71.420,148.618,SA16,D04,0
+SA17/D04_SA17_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.849,51.456,108.308,SA17,D04,0
+SA17/D11_SA17_R03.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.113,43.960,121.558,SA17,D11,0
+SA17/D11_SA17_R04.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.353,47.778,122.565,SA17,D11,0
+SA17/D11_SA17_R05.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.207,48.992,155.498,SA17,D11,0
+SA17/F08_SA17_R01.txt,SWD_acc_gyro,0,Lageänderung zu klein (< T_tilt),1.417,33.936,290.272,SA17,F08,1
+SA17/F08_SA17_R02.txt,SWD_acc_gyro,0,Lageänderung zu klein (< T_tilt),1.225,78.821,128.046,SA17,F08,1
+SA17/F08_SA17_R04.txt,SWD_acc_gyro,0,Lageänderung zu klein (< T_tilt),1.278,89.241,121.144,SA17,F08,1
+SA17/F08_SA17_R05.txt,SWD_acc_gyro,0,Lageänderung zu klein (< T_tilt),1.260,87.641,127.205,SA17,F08,1
+SA19/D10_SA19_R04.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.001,41.595,139.362,SA19,D10,0
+SA20/D04_SA20_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.685,72.572,122.796,SA20,D04,0
+SA21/F15_SA21_R04.txt,SWD_acc_gyro,0,Aufprall zu schwach (max |a| < T_a),1.693,84.230,294.706,SA21,F15,1
+SA23/D04_SA23_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.472,42.504,161.087,SA23,D04,0
+SA23/F03_SA23_R02.txt,SWD_acc_gyro,0,Aufprall zu schwach (max |a| < T_a),1.678,80.083,271.991,SA23,F03,1
+SA23/F08_SA23_R03.txt,SWD_acc_gyro,0,Aufprall zu schwach (max |a| < T_a),1.691,68.970,251.047,SA23,F08,1
+SA23/F13_SA23_R03.txt,SWD_acc_gyro,0,Aufprall zu schwach (max |a| < T_a),1.598,94.511,246.940,SA23,F13,1
+SE03/D10_SE03_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.821,46.526,128.299,SE03,D10,0
+SE06/F08_SE06_R05.txt,SWD_acc_gyro,0,Aufprall zu schwach (max |a| < T_a),1.673,70.134,215.156,SE06,F08,1
+SE06/F09_SE06_R03.txt,SWD_acc_gyro,0,Aufprall zu schwach (max |a| < T_a),1.666,101.881,210.601,SE06,F09,1
+SE06/F10_SE06_R01.txt,SWD_acc_gyro,0,Aufprall zu schwach (max |a| < T_a),1.646,41.870,140.633,SE06,F10,1
+SE06/F10_SE06_R03.txt,SWD_acc_gyro,0,Aufprall zu schwach (max |a| < T_a),1.537,43.002,161.498,SE06,F10,1
+SE06/F10_SE06_R04.txt,SWD_acc_gyro,0,Aufprall zu schwach (max |a| < T_a),1.627,60.053,164.282,SE06,F10,1
+SE06/F13_SE06_R01.txt,SWD_acc_gyro,0,Aufprall zu schwach (max |a| < T_a),1.511,46.955,121.597,SE06,F13,1
+SE06/F13_SE06_R02.txt,SWD_acc_gyro,0,Lageänderung zu klein (< T_tilt),1.843,34.990,130.361,SE06,F13,1
+SE06/F13_SE06_R04.txt,SWD_acc_gyro,0,Aufprall zu schwach (max |a| < T_a),1.472,35.031,94.512,SE06,F13,1
+SE06/F13_SE06_R05.txt,SWD_acc_gyro,0,Lageänderung zu klein (< T_tilt),2.060,37.144,155.645,SE06,F13,1
+SE07/D14_SE07_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.788,84.846,179.166,SE07,D14,0
+SE07/D14_SE07_R02.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.820,82.358,152.778,SE07,D14,0
+SE07/D14_SE07_R03.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.808,89.063,200.862,SE07,D14,0
+SE07/D14_SE07_R04.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.993,96.403,161.493,SE07,D14,0
+SE07/D14_SE07_R05.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.825,74.276,137.354,SE07,D14,0
+SE08/D08_SE08_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.778,55.068,193.967,SE08,D08,0
+SE08/D08_SE08_R05.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.870,52.873,325.947,SE08,D08,0
+SE08/D14_SE08_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.832,68.526,218.241,SE08,D14,0
+SE08/D14_SE08_R02.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.766,82.024,225.390,SE08,D14,0
+SE08/D14_SE08_R03.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.058,84.643,222.135,SE08,D14,0
+SE08/D14_SE08_R04.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.983,97.434,204.391,SE08,D14,0
+SE08/D14_SE08_R05.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.877,79.888,198.046,SE08,D14,0
+SE09/D03_SE09_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.453,61.625,66.970,SE09,D03,0
+SE09/D04_SE09_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.390,58.156,65.263,SE09,D04,0
+SE12/D03_SE12_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,2.040,65.462,94.142,SE12,D03,0
+SE12/D14_SE12_R05.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.751,83.040,188.689,SE12,D14,0
+SE14/D04_SE14_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,3.187,46.777,221.010,SE14,D04,0
+SE15/D03_SE15_R01.txt,SWD_acc_gyro,1,Alarm: Aufprall und Lageänderung erfüllt,1.869,41.951,81.410,SE15,D03,0
