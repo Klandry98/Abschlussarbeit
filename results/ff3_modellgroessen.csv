@@ -1,3 +1,5 @@
 Modell,Art,Baeume,Knoten_gesamt,Tiefe_max,Merkmale,Datei,Flash_Byte,RAM_statisch_Byte,Compiler,Quelltext_Byte
-RF_acc,"Random Forest (emlearn, inline, float)",50,8720,10,13,rf_acc_model.h,115556,0,"gcc -Os (PC, x86-64, nur Näherung)",873578
-RF_acc_gyro,"Random Forest (emlearn, inline, float)",50,8594,10,20,rf_acc_gyro_model.h,112752,0,"gcc -Os (PC, x86-64, nur Näherung)",857237
+RF_acc,"Random Forest (emlearn, inline, float)",50,8720,10,13,rf_acc_model.h,103286,0,"gcc -Os (PC, x86-64, nur Näherung)",855642
+RF_acc_gyro,"Random Forest (emlearn, inline, float)",50,8594,10,20,rf_acc_gyro_model.h,102282,0,"gcc -Os (PC, x86-64, nur Näherung)",839553
+CNN_acc_int8,"1D-CNN int8 (TFLite-Datei, ohne TFLM-Laufzeit und Tensor-Arena)",,,,,cnn_acc_int8.tflite,17432,,keine (Datei wird unverändert eingebunden),
+CNN_acc_gyro_int8,"1D-CNN int8 (TFLite-Datei, ohne TFLM-Laufzeit und Tensor-Arena)",,,,,cnn_acc_gyro_int8.tflite,17672,,keine (Datei wird unverändert eingebunden),

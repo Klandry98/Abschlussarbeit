@@ -956,15 +956,11 @@
     }
   },
   "04_vergleich.py": {
-    "datum": "2026-12-05T20:12:50",
-    "git_commit": "37d379ccc4ed416e73b2bb9a9d20f28b37a1110a",
+    "datum": "2027-01-01T11:12:44",
+    "git_commit": "baa18909f1b63cda09d75d525171be1cf810cbc4",
     "git_ungespeicherte_aenderungen": true,
     "git_geaenderte_dateien": [
-      "04_vergleich.py",
-      "config.py",
-      "evaluation.py",
-      "fehlalarme_pro_stunde.patch",
-      "sisfall_loader.py"
+      "CMakeLists.txt"
     ],
     "pakete": {
       "numpy": "2.5.4",
@@ -1613,22 +1609,11 @@
     "tensorflow": "2.22.0-rc1"
   },
   "06_export.py": {
-    "datum": "2026-12-05T20:21:26",
-    "git_commit": "37d379ccc4ed416e73b2bb9a9d20f28b37a1110a",
+    "datum": "2027-01-01T11:13:40",
+    "git_commit": "baa18909f1b63cda09d75d525171be1cf810cbc4",
     "git_ungespeicherte_aenderungen": true,
     "git_geaenderte_dateien": [
-      "02_schwellenwert.py",
-      "04_vergleich.py",
-      "05_cnn.py",
-      "06_export.py",
-      "config.py",
-      "evaluation.py",
-      "fehlalarme_pro_stunde.patch",
-      "requirements.txt",
-      "sisfall_loader.py",
-      "07_ereignisse.py",
-      "firmware/board_messung.sh",
-      "firmware/serial_mitschnitt.py"
+      "CMakeLists.txt"
     ],
     "pakete": {
       "numpy": "2.5.4",
